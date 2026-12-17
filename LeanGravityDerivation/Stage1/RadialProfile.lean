@@ -54,7 +54,7 @@ private theorem local_stiffness : ∃ δ ∈ Ioc (0:ℝ) 1,
   rw [der]; linarith [ball inside]
 
 /-- A spatial envelope for a comparison inequality, never a prepared χ profile. -/
-private def W (i : Site) := (16/(16+latticeRadius i))^2
+def W (i : Site) := (16/(16+latticeRadius i))^2
 private theorem wb (i : Site) : 0 < W i ∧ W i ≤ 1 := by
   have h := lattice_radius_nonnegative i
   have l : 16/(16+latticeRadius i) ≤ 1 := (div_le_one (by positivity)).2 (by linarith)

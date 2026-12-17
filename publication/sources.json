@@ -1,0 +1,163 @@
+{
+  "project": "C19FieldSectors",
+  "repository": "LeanGravityDerivation",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "04cc87f225ce84274b68d037b348898c1c137350fed7c816c6bcdf344b3dcb06",
+  "modules": [
+    {
+      "file": "LeanPool/C19FieldSectors/Stage1.lean",
+      "source": "LeanGravityDerivation/Stage1.lean",
+      "input": "4202f7a70024cd03e1cad5e7b59466cfffa4b93a33f96a5e9dfb025684229b4d",
+      "output": "f674b98b0b106498cc64dd20b97b3fa0b9de30a9605064182a86ea0d7deb8ba0",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage1/Equations.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "f6607c13afdb871113f6dac9ab603458484dd79e0cacedf04379dcb226482fa4",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage1/Histories.lean",
+      "source": "LeanGravityDerivation/Stage1/Histories.lean",
+      "input": "3336e2d850b8f69c19d6eb0722834bc80593fd969a58d0b21ed49fc0517cc66b",
+      "output": "4c991e745d4d7cdbe1c858514ed7047dbb61aa9da3669440449ea07b4bd42134",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage1/OrbitTools.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "2683806fe33e8e65ef7698ea77a878ae73d96f568671a523401a43c8435243b3",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage1/RadialProfile.lean",
+      "source": "LeanGravityDerivation/Stage1/RadialProfile.lean",
+      "input": "a3281aff1f9ac15940e6c2705153ec3ae487d037bbcfd7e77b54d89d8e33090f",
+      "output": "af942707c3021a763f31250527361c22894dcb0ee77435893dad7e45fc6bbe3e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2.lean",
+      "source": "LeanGravityDerivation/Stage2.lean",
+      "input": "66b35ffd753a375db1ee3b21132b4c05e8233339b7a03554921c9b10aa99d00d",
+      "output": "1f48a76fd865e59950dcd497f3ab7b1e810e63d6636f5968ba245e84619a74ab",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean",
+      "source": "LeanGravityDerivation/Stage2/BodyContinuum.lean",
+      "input": "aced2b15c7f1d21a61d31dcb04bda603ef12a4db4c1be066f82a4ceed822da0b",
+      "output": "bf242efae93248d1464a2c6e57cd64d25ca2ee5f137595e11552eff549b01521",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19Green.lean",
+      "source": "LeanGravityDerivation/Stage2/C19Green.lean",
+      "input": "a7710c8f73cd7a1fb499f533ebb6d0cdb661039d139626c995bd6e357530c89e",
+      "output": "d4f8ff0127fdffe79554eb45c3be5029c6acf519274f32a4bbab959989f85744",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19GreenAsymptotic.lean",
+      "source": "LeanGravityDerivation/Stage2/C19GreenAsymptotic.lean",
+      "input": "d24df3c72a504781559b01111fc2959ff6f97e7ff75551e5120c354d1bdd11ae",
+      "output": "13a9a26b1a74702da33892090272346fbe8066c99b3eba272687c3283e92b0f4",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19GreenLimit.lean",
+      "source": "LeanGravityDerivation/Stage2/C19GreenLimit.lean",
+      "input": "f0cd1d9f9d475e59952847867b8e8dd96de336046712925eb0a62bbd60a64685",
+      "output": "d06cc8e761852967f32c028dfd962661010cea631768103b4f518c70ebeb4870",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean",
+      "source": "LeanGravityDerivation/Stage2/C19GreenSlices.lean",
+      "input": "d41e0feecc6370d654009f1dae5d352c415a7e0a2e4bac7d684bac4520405785",
+      "output": "c0e09a31cffa9fd49b888e8010708d32c549c9194f5632fe7d85516ba84a3d6a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19GreenSymmetry.lean",
+      "source": "LeanGravityDerivation/Stage2/C19GreenSymmetry.lean",
+      "input": "52ff67fd1353e96ecd709a557dc9f81b1e945e7bad996067de1ff295c2478f33",
+      "output": "c17f7338044b1528ac1bd9250f41391921a34463c5d9a14039a610ce79063673",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/C19PoissonIntegral.lean",
+      "source": "LeanGravityDerivation/Stage2/C19PoissonIntegral.lean",
+      "input": "f27477095ede8798f1723baf59e8e53c5ed47d8294b161a24aa01c1bd9a02ac4",
+      "output": "569020edecc2c3a1f96db2045b95535f18abf5f35ed7f4e8bbcc31ebb6294b6c",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/CorkscrewMaxwell.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "8d7082577c34d144e8695423b2534c5f2c44cd4e1c5522c88a4d0376ce1ebae0",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/Extended.lean",
+      "source": "LeanGravityDerivation/Stage2/Extended.lean",
+      "input": "25b07f803b5b54c1d7bc5dcb20a43d176328cbdd544aa195116aa52555d3a12a",
+      "output": "bf03ed22c8108b332c2f151283caa6883eb3f96a96d46c5ac109b15700c28287",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/FreeDiracSector.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "14f6ec3ac49cb1bfee1ef1cf04ea8aa1e03e320e8732d8f830db1c67875edd64",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/PointSource.lean",
+      "source": "LeanGravityDerivation/Stage2/PointSource.lean",
+      "input": "89185b24de389af751deccf96cfcb06e95d173e4781067de01df844a0bbda09f",
+      "output": "a44bb5d5f2e04e73209db4f29253987fcbf3053ae758afa6770deb98ef01e965",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean",
+      "source": "LeanGravityDerivation/Stage2/PopulatedFamily.lean",
+      "input": "016eebac62afdadb0082d40f9899bcbd5c5a8c23e6abcc64edc55730d336d03c",
+      "output": "94380fb4a27b0bf07f8dbf65b1aaad023d1dd32c0f7eb1b39429ed92e983392a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean",
+      "source": "LeanGravityDerivation/Stage2/SolidBallClock.lean",
+      "input": "4505793ec148b9dd2a65976d3de4c87b70b6c4ac3bfaa5cf4431bf6d3314d3ee",
+      "output": "6cf6fea5ae46fabf8eae05c41cad82fae780ddd24615538fc12819c549cbfe2e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/SolidBody.lean",
+      "source": "LeanGravityDerivation/Stage2/SolidBody.lean",
+      "input": "179511c07a2d19775d74ee86d64efc3f42aedef2dbf54325534a9142e48b7faa",
+      "output": "bf347ca39ca16f653c5e1df0bbb9653ee7bc9d139c20ae9951a4a53d6826820b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/SourceAudit.lean",
+      "source": "LeanGravityDerivation/Stage2/SourceAudit.lean",
+      "input": "bf2aaef1839d9f757a487a1759e5694b5fc2b8a9abdd7c43e35988e370d8cf96",
+      "output": "f276063441293c7222b3a2d3b0a7458319385f6d5eea93d4c2abc6099376eeda",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19FieldSectors/Stage2/Stencil.lean",
+      "source": "LeanGravityDerivation/Stage2/Stencil.lean",
+      "input": "c5c49bd407808f4e92e4ee398f79dbb5bb5213a5460c8ee0930351c78cffa702",
+      "output": "7b0ae002d0f9d81784df302bb45c4a312b4e041f23ffe86392ea1632252560ff",
+      "role": "proof"
+    }
+  ]
+}

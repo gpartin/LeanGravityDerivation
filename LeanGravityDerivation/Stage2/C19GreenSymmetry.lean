@@ -10,7 +10,7 @@ namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology MeasureTheory Set
 
-private def c19AxisSwap (a : Fin 2) : Equiv.Perm (Fin 3) := Equiv.swap a.castSucc 2
+def c19AxisSwap (a : Fin 2) : Equiv.Perm (Fin 3) := Equiv.swap a.castSucc 2
 
 def c19SwapSite (a : Fin 2) (i : CubicSite) : CubicSite := fun j => i (c19AxisSwap a j)
 

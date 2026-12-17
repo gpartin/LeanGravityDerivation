@@ -1,0 +1,1053 @@
+--- a/LeanPool/C19FieldSectors/Stage1.lean
++++ b/LeanPool/C19FieldSectors/Stage1.lean
+@@ -1,2 +1,16 @@
+-import C19Core.Extensions.Incident
+-import LeanGravityDerivation.Stage1.Histories
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19Core.Incident
++public import LeanPool.C19FieldSectors.Stage1.Equations
++public import LeanPool.C19FieldSectors.Stage1.Histories
++
++/-! # Stage1 -/
++
++@[expose] public section
+--- a/LeanPool/C19FieldSectors/Stage1/Equations.lean
++++ b/LeanPool/C19FieldSectors/Stage1/Equations.lean
+@@ -0,0 +1,12 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module  -- shake: keep-all
++
++public import LeanPool.C19Core.Stationarity
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/C19FieldSectors/Stage1/Histories.lean
++++ b/LeanPool/C19FieldSectors/Stage1/Histories.lean
+@@ -2 +2,3 @@
+-Copyright (c) 2026 G. D. Partin. Released under the MIT license.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -4 +6,9 @@
+-import LeanGravityDerivation.Stage1.RadialProfile
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage1.RadialProfile
++
++/-! # Histories -/
++
++@[expose] public section
+@@ -19,0 +30,2 @@
++/-- A freely evolving sequence of layers with a positive timestep and the stated ambient
++  condition. -/
+@@ -20,0 +33 @@
++  /-- Time increment of this run. -/
+@@ -22,0 +36 @@
++  /-- Field configuration at each discrete time. -/
+@@ -28,0 +43 @@
++  /-- Member of the refinement family at the given index. -/
+@@ -29,0 +45 @@
++  /-- Lattice spacing assigned to each refinement. -/
+@@ -30,0 +47 @@
++  /-- Physical time unit assigned to each refinement. -/
+@@ -51 +68,2 @@
+-    ⟨pos, fun n i => (uniform n i).symm ▸ pos, fun n => by simp_rw [uniform]; exact tendsto_const_nhds⟩
++    ⟨pos, fun n i => (uniform n i).symm ▸ pos, fun n => by simp_rw [uniform]; exact
++      tendsto_const_nhds⟩
+--- a/LeanPool/C19FieldSectors/Stage1/OrbitTools.lean
++++ b/LeanPool/C19FieldSectors/Stage1/OrbitTools.lean
+@@ -0,0 +1,12 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module  -- shake: keep-all
++
++public import LeanPool.C19Core.OrbitTools
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/C19FieldSectors/Stage1/RadialProfile.lean
++++ b/LeanPool/C19FieldSectors/Stage1/RadialProfile.lean
+@@ -2 +2,3 @@
+-Copyright (c) 2026 G. D. Partin. Released under the MIT license.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -4,2 +6,10 @@
+-import C19Core.Compatibility.Infinite
+-import Mathlib.Analysis.Calculus.Deriv.MeanValue
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage1.OrbitTools
++public import Mathlib.Analysis.Calculus.Deriv.MeanValue
++
++/-! # Radial Profile -/
++
++@[expose] public section
+@@ -15,0 +26 @@
++/-- Onsite restoring response written in terms of displacement from the populated reference. -/
+@@ -62 +73 @@
+-private theorem short (i : Site) (h : ∀ a, |(i a:ℝ)|≤1) : latticeRadius i ≤ 2 := by
++private theorem short (i : Site) (h : ∀ a, |(i a : ℝ)| ≤ 1) : latticeRadius i ≤ 2 := by
+@@ -68 +79 @@
+-private theorem bounds (N : ℝ) (hn : 0≤N) (i : Site) :
++private theorem bounds (N : ℝ) (hn : 0 ≤ N) (i : Site) :
+@@ -87 +98,2 @@
+-    · have r := short i fun j => by rcases (mem_exterior_unit_core _).mp hi j with hj|hj <;> simp [hj]
++    · have r := short i fun j => by rcases (mem_exterior_unit_core _).mp hi j with hj|hj <;>
++        simp [hj]
+@@ -116 +128,2 @@
+-  let rhs := fun (v : Box) i => (∑ e : C19Neighbor, 2*c19Weight e*(v (infiniteGeometry.neighbor i e):ℝ)) + 10*matter N i
++  let rhs := fun (v : Box) i => (∑ e : C19Neighbor, 2*c19Weight e*(v (infiniteGeometry.neighbor
++    i e):ℝ)) + 10*matter N i
+@@ -156,2 +169,4 @@
+-  change (48+matter N i)*u i + restore (u i) = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i e))+10*matter N i at eq
+-  have lap : 12*L (fun j => 10-u j) i = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i e))-48*u i := by
++  change (48+matter N i)*u i + restore (u i) = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor
++    i e))+10*matter N i at eq
++  have lap : 12*L (fun j => 10-u j) i = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i
++    e))-48*u i := by
+@@ -167 +182 @@
+-    (box : ∀ i, 0≤u i ∧ u i≤N*W i) {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f 10) :
++    (box : ∀ i, 0 ≤ u i ∧ u i ≤ N * W i) {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f 10) :
+@@ -180 +195,3 @@
+-           _ = _ := by unfold W; field_simp [show 16+latticeRadius i≠0 by positivity [lattice_radius_nonnegative i]]
++           _ = _ := by
++             unfold W
++             field_simp [show 16+latticeRadius i≠0 by positivity [lattice_radius_nonnegative i]]
+@@ -188 +205,2 @@
+-  change -(latticeRadius i*u i)*Function.update (fun x : ℝ => (f x-f 10)/(x-10)) 10 (deriv f 10) (10-u i) = _
++  change -(latticeRadius i*u i)*Function.update (fun x : ℝ => (f x-f 10)/(x-10)) 10 (deriv f 10)
++    (10-u i) = _
+@@ -226 +244,2 @@
+-    apply (flat_rotating_step_iff 19 _ 0 (by norm_num) r ρ occ (by norm_num [V2.centeredPhaseRateSq]) band n).2
++    apply (flat_rotating_step_iff 19 _ 0 (by norm_num) r ρ occ (by norm_num
++      [V2.centeredPhaseRateSq]) band n).2
+@@ -248 +267,2 @@
+-  · have inv := tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left cofinite 16 lattice_radius_tendsto)
++  · have inv := tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left cofinite 16
++      lattice_radius_tendsto)
+--- a/LeanPool/C19FieldSectors/Stage2.lean
++++ b/LeanPool/C19FieldSectors/Stage2.lean
+@@ -1 +1,14 @@
+-import LeanGravityDerivation.Stage1
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage1
++
++/-! # Stage2 -/
++
++@[expose] public section
+@@ -11,0 +25 @@
++/-- Derivative of the radial load polynomial at the squared reference magnitude. -/
+@@ -12,0 +27 @@
++/-- Uniform population used for the rotating Stage 2 reference. -/
+@@ -13,0 +29 @@
++/-- Sum of the reference population and the radial load at the reference magnitude. -/
+@@ -14,0 +31 @@
++/-- Reference squared magnitude plus three halves of the reference population. -/
+@@ -22,0 +40 @@
++/-- Local χ magnitude obtained by subtracting the scaled profile from its reference value. -/
+@@ -23,0 +42 @@
++/-- Population that balances the radial load for the specified profile and Laplacian. -/
+@@ -24,0 +44 @@
++/-- Local energy of the rotating family as a function of squared χ magnitude and population. -/
+@@ -53,2 +73,2 @@
+-    (hb : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19)
+-      ((radius s (u i))^2+population s (u i) (FlatClock.L u i))) :
++    (hb : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19)
++      ((radius s (u i)) ^ 2 + population s (u i) (FlatClock.L u i))) :
+@@ -59 +79,2 @@
+-    funext fun q => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native q i p c
++    funext fun q => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native q
++      i p c
+@@ -83,0 +105 @@
++/-- Two-layer energy at one site including its kinetic, onsite and bond contributions. -/
+@@ -95 +117,2 @@
+-      c3ScaleComplex (z*(x:ℂ)) haloDirection := by funext j; simp [c3ScaleComplex,c3ScaleReal,mul_assoc]
++      c3ScaleComplex (z*(x:ℂ)) haloDirection := by funext j; simp [c3ScaleComplex,c3ScaleReal,
++        mul_assoc]
+@@ -99 +122 @@
+-theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1/19) rate)
++theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1 / 19) rate)
+@@ -101 +124 @@
+-    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19) (r i^2+p i)) (n : ℕ) (i : FlatClock.Site) :
++    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19) (r i ^ 2 + p i)) (n : ℕ) (i : FlatClock.Site) :
+@@ -109 +132,2 @@
+-  have cd j : density ((q n).chi j) = r j^2 := (scaled_ray_norm (z n) (r j)).trans (by rw [zn,one_mul])
++  have cd j : density ((q n).chi j) = r j^2 := (scaled_ray_norm (z n) (r j)).trans (by rw [zn,
++    one_mul])
+@@ -111 +135,2 @@
+-    (density_aligned_complex_scale _ _ ray_norm).trans (infinite_clock_density _ _ _ _ (occ j) (band j))
++    (density_aligned_complex_scale _ _ ray_norm).trans (infinite_clock_density _ _ _ _ (occ j)
++      (band j))
+@@ -113 +138,2 @@
+-    funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,basis,wedge,c3Zero]
++    funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
++      basis,wedge,c3Zero]
+@@ -116,2 +142,4 @@
+-    have he : difference (c3ScaleComplex (z n) haloDirection) (c3ScaleComplex (z (n+1)) haloDirection) =
+-        c3ScaleComplex (z (n+1)-z n) haloDirection := by funext j; simp [difference,c3ScaleComplex,sub_mul]
++    have he : difference (c3ScaleComplex (z n) haloDirection) (c3ScaleComplex (z (n+1))
++      haloDirection) =
++        c3ScaleComplex (z (n+1)-z n) haloDirection := by funext j; simp [difference,
++          c3ScaleComplex,sub_mul]
+@@ -129 +157,2 @@
+-  · have kp := clock_endpoint_density (p i) (1/19) (r i^2+p i) n (occ i) (band i) haloDirection ray_norm
++  · have kp := clock_endpoint_density (p i) (1/19) (r i^2+p i) n (occ i) (band i) haloDirection
++      ray_norm
+@@ -133 +162 @@
+-    refine congrArg₂ (fun a b : ℝ => a + b) ?_ ?_
++    congr 1
+@@ -142 +171 @@
+-    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19) (r i^2+p i)) (n : ℕ) (i : FlatClock.Site) :
++    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19) (r i ^ 2 + p i)) (n : ℕ) (i : FlatClock.Site) :
+@@ -170 +199,2 @@
+-      0 < V2.centeredPhaseRateSq (1/19) (radius s (u i)^2+population s (u i) (FlatClock.L u i)) := by
++      0 < V2.centeredPhaseRateSq (1/19) (radius s (u i)^2+population s (u i) (FlatClock.L u
++        i)) := by
+@@ -173 +203,2 @@
+-  have cb : ContinuousAt (fun p : ℝ × ℝ => V2.centeredPhaseRateSq (1/19) ((χref-p.1)^2+f p)) (0,0) := by
++  have cb : ContinuousAt (fun p : ℝ × ℝ => V2.centeredPhaseRateSq (1/19) ((χref-p.1)^2+f p))
++    (0,0) := by
+@@ -180 +211,2 @@
+-  have c := cb.eventually (lt_mem_nhds (show 0 < V2.centeredPhaseRateSq (1/19) ((χref-(0:ℝ))^2+f (0,0)) by
++  have c := cb.eventually (lt_mem_nhds (show 0 < V2.centeredPhaseRateSq (1/19) ((χref-(0:ℝ))^2+f
++    (0,0)) by
+@@ -188 +220,2 @@
+-    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq] using And.intro (bound _ (hu i)) (bound _ (hl i))
++    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq] using And.intro (bound _ (hu i)) (bound _
++      (hl i))
+--- a/LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean
++++ b/LeanPool/C19FieldSectors/Stage2/BodyContinuum.lean
+@@ -1,4 +1,17 @@
+-import LeanGravityDerivation.Stage2.Extended
+-import Mathlib.Data.Pi.Interval
+-import Mathlib.MeasureTheory.Function.Floor
+-import Mathlib.MeasureTheory.Integral.DominatedConvergence
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.Extended
++public import Mathlib.Data.Pi.Interval
++public import Mathlib.MeasureTheory.Function.Floor
++public import Mathlib.MeasureTheory.Integral.DominatedConvergence
++
++/-! # Body Continuum -/
++
++@[expose] public section
+@@ -12,0 +26 @@
++/-- Three-dimensional Euclidean space used for the fixed-point refinement limit. -/
+@@ -14,0 +29 @@
++/-- Cell containing a physical point, obtained by flooring each coordinate in mesh units. -/
+@@ -16,0 +32 @@
++/-- Integer site coordinates embedded as a real Euclidean vector. -/
+@@ -19 +35 @@
+-private theorem floor_error {a : ℝ} (ha : 0<a) (x : PhysicalSpace) :
++private theorem floor_error {a : ℝ} (ha : 0 < a) (x : PhysicalSpace) :
+@@ -34 +50 @@
+-theorem cubic_rounding {a : ℝ} (ha : 0<a) (x y : PhysicalSpace) :
++theorem cubic_rounding {a : ℝ} (ha : 0 < a) (x y : PhysicalSpace) :
+@@ -55 +71 @@
+-    (inside : ∀ x,cell x∈cut) (f : Site → ℝ) :
++    (inside : ∀ x, cell x ∈ cut) (f : Site → ℝ) :
+@@ -64 +80,2 @@
+-          simpa only [term,cellMass,smul_eq_mul,mul_comm] using (integral_indicator_const (μ:=μ) (f i) (ms i)).symm
++          simpa only [term,cellMass,smul_eq_mul,mul_comm] using (integral_indicator_const (μ:=μ)
++            (f i) (ms i)).symm
+@@ -75,3 +92,3 @@
+-theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : ∀ n,0<spacing n)
+-    (refineMesh : Tendsto spacing atTop (𝓝 0)) {d : ℝ} (hp : 0<d)
+-    (separation : Tendsto (fun n => spacing n*latticeRadius (offset n)) atTop (𝓝 d)) :
++theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : ∀ n, 0 < spacing n)
++    (refineMesh : Tendsto spacing atTop (𝓝 0)) {d : ℝ} (hp : 0 < d)
++    (separation : Tendsto (fun n => spacing n * latticeRadius (offset n)) atTop (𝓝 d)) :
+@@ -100,2 +117,2 @@
+-    (cut : ℕ → Finset Site) (inside : ∀ n x, cell n x∈cut n)
+-    (detector : ℕ → Site) (a : ℕ → ℝ) (ap : ∀ n,0<a n)
++    (cut : ℕ → Finset Site) (inside : ∀ n x, cell n x ∈ cut n)
++    (detector : ℕ → Site) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -103 +120 @@
+-    (distance : Ω → ℝ) (positive : ∀ᵐ x ∂μ, 0<distance x)
++    (distance : Ω → ℝ) (positive : ∀ᵐ x ∂μ, 0 < distance x)
+@@ -105,3 +122,3 @@
+-    (C : ℝ) (hc : 1≤C)
+-    (rounding : ∀ n,∀ᵐ x ∂μ,
+-      |a n*latticeRadius (detector n-cell n x)-distance x| ≤ C*a n) :
++    (C : ℝ) (hc : 1 ≤ C)
++    (rounding : ∀ n, ∀ᵐ x ∂μ,
++      |a n * latticeRadius (detector n - cell n x) - distance x| ≤ C * a n) :
+@@ -115 +132,2 @@
+-    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/χref)).comp (meas n)).aestronglyMeasurable
++    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/χref)).comp
++      (meas n)).aestronglyMeasurable
+@@ -134 +152,2 @@
+-  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 ((12*D/χref)/(4*Real.pi*(12*D)*distance x))) := by
++  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝
++    ((12*D/χref)/(4*Real.pi*(12*D)*distance x))) := by
+@@ -145 +164,2 @@
+-  have lim := tendsto_integral_of_dominated_convergence _ fm (integrableInv.const_mul (M*C)) dom limits
++  have lim := tendsto_integral_of_dominated_convergence _ fm (integrableInv.const_mul (M*C)) dom
++    limits
+@@ -156 +176 @@
+-theorem in_cover {R a : ℝ} (ha : 0<a) (x : PhysicalSpace) (hx : ‖x‖≤R) :
++theorem in_cover {R a : ℝ} (ha : 0 < a) (x : PhysicalSpace) (hx : ‖x‖ ≤ R) :
+@@ -163,0 +184 @@
++/-- Source mass assigned to each mesh cell by the physical position map. -/
+@@ -164,0 +186 @@
++/-- Green potential of the cell masses in the finite cover. -/
+@@ -179 +201 @@
+-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
++    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -184 +206,2 @@
+-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
++        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝
++          (χref/19))) ∧
+@@ -211 +234 @@
+-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
++    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -213 +236 @@
+-    (hf : Continuous f) (B : ℝ) (bound : ∀ z, |f z|≤B) :
++    (hf : Continuous f) (B : ℝ) (bound : ∀ z, |f z| ≤ B) :
+@@ -219 +242,2 @@
+-    ((measurable_of_countable (fun j : Site => f (a n • vectorOf j))).comp (cell_meas X hX (a n))).aestronglyMeasurable
++    ((measurable_of_countable (fun j : Site => f (a n • vectorOf j))).comp (cell_meas X hX (a
++      n))).aestronglyMeasurable
+@@ -228 +252,2 @@
+-  rw [← cell_quadrature μ _ (cell_meas X hX _) (cover R (a n)) (fun x => in_cover (ap n) _ (bounded x))
++  rw [← cell_quadrature μ _ (cell_meas X hX _) (cover R (a n)) (fun x => in_cover (ap n) _
++    (bounded x))
+@@ -240 +265 @@
+-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
++    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -242 +267 @@
+-    (hf : Continuous f) (B : ℝ) (bf : ∀ z, |f z|≤B) :
++    (hf : Continuous f) (B : ℝ) (bf : ∀ z, |f z| ≤ B) :
+@@ -278 +303,2 @@
+-      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by linarith [lower n x]
++      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by
++        linarith [lower n x]
+@@ -281 +307,2 @@
+-    have small := ((tendsto_inv_atTop_zero.comp grow).const_mul R).eventually (gt_mem_nhds (by simpa using pos : R*0<ε))
++    have small := ((tendsto_inv_atTop_zero.comp grow).const_mul R).eventually (gt_mem_nhds (by
++      simpa using pos : R*0<ε))
+@@ -289 +316,2 @@
+-    (fun _ => (2:ℝ)) (Eventually.of_forall fun n => (measurable_const.div (measurable_const.sub hX).norm).aestronglyMeasurable)
++    (fun _ => (2:ℝ)) (Eventually.of_forall fun n => (measurable_const.div (measurable_const.sub
++      hX).norm).aestronglyMeasurable)
+--- a/LeanPool/C19FieldSectors/Stage2/C19Green.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19Green.lean
+@@ -1,4 +1,17 @@
+-/- C19 Green operator on the released geometry. Ported from the preserved research proofs. -/
+-import LeanGravityDerivation.Stage1
+-import Mathlib.Analysis.Normed.Group.Tannery
+-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage1
++public import LeanPool.LatticeDiracDerivation.C19Fourier
++public import Mathlib.Analysis.Normed.Group.Tannery
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++
++/-! # C19Green -/
++
++@[expose] public section
+@@ -9,0 +23 @@
++/-- Triple of real Fourier coordinates. -/
+@@ -10,0 +25 @@
++/-- Phase increment along a C19 bond at the specified momentum. -/
+@@ -13,0 +29 @@
++/-- Complex exponential of the bond phase increment. -/
+@@ -16,0 +33 @@
++/-- Weighted sum of squared Fourier differences over the C19 bonds. -/
+@@ -29,27 +46 @@
+-private def c19ClosedPhase
+-    (momentum : LatticeMomentum) (direction : C19Neighbor) : ℝ :=
+-  match direction.val with
+-  | 0 => momentum 0
+-  | 1 => -momentum 0
+-  | 2 => momentum 1
+-  | 3 => -momentum 1
+-  | 4 => momentum 2
+-  | 5 => -momentum 2
+-  | 6 => -momentum 0 + -momentum 1
+-  | 7 => -momentum 0 + momentum 1
+-  | 8 => momentum 0 + -momentum 1
+-  | 9 => momentum 0 + momentum 1
+-  | 10 => -momentum 0 + -momentum 2
+-  | 11 => -momentum 0 + momentum 2
+-  | 12 => momentum 0 + -momentum 2
+-  | 13 => momentum 0 + momentum 2
+-  | 14 => -momentum 1 + -momentum 2
+-  | 15 => -momentum 1 + momentum 2
+-  | 16 => momentum 1 + -momentum 2
+-  | _ => momentum 1 + momentum 2
+-set_option maxHeartbeats 2000000 in
+-private theorem c19_phase_angle_closed
+-    (momentum : LatticeMomentum) (direction : C19Neighbor) :
+-    c19PhaseAngle momentum direction = c19ClosedPhase momentum direction := by
+-  fin_cases direction <;>
+-    simp [c19PhaseAngle, c19ClosedPhase, c19Coord, Fin.sum_univ_succ]
++/-- Quadratic small-momentum term of the C19 transport symbol. -/
+@@ -62,5 +53,3 @@
+-        c19Weight direction * c19PhaseAngle momentum direction ^ 2 := by
+-  unfold c19QuadraticSymbol c19PhaseAngle
+-  simp only [Fin.sum_univ_succ]
+-  simp [c19Weight, c19Coord]
+-  ring
++        c19Weight direction * c19PhaseAngle momentum direction ^ 2 :=
++  LeanDirac.c19_quadratic_symbol_is_phase_square_sum momentum
++/-- Difference between the exact C19 transport symbol and its quadratic term. -/
+@@ -82,13 +70,0 @@
+-private theorem abs_le_two_mul_of_abs_le
+-    (value radius : ℝ) (hradius : 0 ≤ radius)
+-    (hvalue : |value| ≤ radius) :
+-    |value| ≤ 2 * radius := by
+-  linarith
+-private theorem abs_add_le_two_mul
+-    (first second radius : ℝ)
+-    (hfirst : |first| ≤ radius) (hsecond : |second| ≤ radius) :
+-    |first + second| ≤ 2 * radius := by
+-  calc
+-    |first + second| ≤ |first| + |second| := abs_add_le first second
+-    _ ≤ radius + radius := add_le_add hfirst hsecond
+-    _ = 2 * radius := by ring
+@@ -99,27 +75,2 @@
+-    |c19PhaseAngle momentum direction| ≤ 2 * radius := by
+-  have h0 := hmomentum (0 : Fin 3)
+-  have h1 := hmomentum (1 : Fin 3)
+-  have h2 := hmomentum (2 : Fin 3)
+-  have hn0 : |-momentum 0| ≤ radius := by simpa using h0
+-  have hn1 : |-momentum 1| ≤ radius := by simpa using h1
+-  have hn2 : |-momentum 2| ≤ radius := by simpa using h2
+-  rw [c19_phase_angle_closed]
+-  fin_cases direction
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius h0
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn0
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius h1
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn1
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius h2
+-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn2
+-  · exact abs_add_le_two_mul _ _ _ hn0 hn1
+-  · exact abs_add_le_two_mul _ _ _ hn0 h1
+-  · exact abs_add_le_two_mul _ _ _ h0 hn1
+-  · exact abs_add_le_two_mul _ _ _ h0 h1
+-  · exact abs_add_le_two_mul _ _ _ hn0 hn2
+-  · exact abs_add_le_two_mul _ _ _ hn0 h2
+-  · exact abs_add_le_two_mul _ _ _ h0 hn2
+-  · exact abs_add_le_two_mul _ _ _ h0 h2
+-  · exact abs_add_le_two_mul _ _ _ hn1 hn2
+-  · exact abs_add_le_two_mul _ _ _ hn1 h2
+-  · exact abs_add_le_two_mul _ _ _ h1 hn2
+-  · exact abs_add_le_two_mul _ _ _ h1 h2
++    |c19PhaseAngle momentum direction| ≤ 2 * radius :=
++  LeanDirac.c19_phase_angle_abs_le_two_mul momentum radius hradius hmomentum direction
+@@ -178,0 +130 @@
++variable {Site : Type}
+@@ -188,0 +141 @@
++/-- C19 direction index for the positive face of a coordinate axis. -/
+@@ -196,0 +150 @@
++variable {Site : Type}
+@@ -247 +201 @@
+-    (hη : 0 ≤ η) (hk : ∀ a, |k a| ≤ η) (hsmall : 2*η ≤ 1) :
++    (hη : 0 ≤ η) (hk : ∀ a, |k a| ≤ η) (hsmall : 2 * η ≤ 1) :
+--- a/LeanPool/C19FieldSectors/Stage2/C19GreenAsymptotic.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19GreenAsymptotic.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,2 +6,10 @@
+-import LeanGravityDerivation.Stage2.C19GreenLimit
+-import LeanGravityDerivation.Stage2.C19GreenSymmetry
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.C19GreenLimit
++public import LeanPool.C19FieldSectors.Stage2.C19GreenSymmetry
++
++/-! # C19Green Asymptotic -/
++
++@[expose] public section
+@@ -79 +88 @@
+-    <;> ring
++    ring
+--- a/LeanPool/C19FieldSectors/Stage2/C19GreenLimit.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19GreenLimit.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,6 +6,14 @@
+-import LeanGravityDerivation.Stage2.C19GreenSlices
+-import LeanGravityDerivation.Stage2.C19PoissonIntegral
+-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+-import Mathlib.Analysis.SpecialFunctions.PolarCoord
+-import Mathlib.MeasureTheory.Integral.DominatedConvergence
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.C19GreenSlices
++public import LeanPool.C19FieldSectors.Stage2.C19PoissonIntegral
++public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
++public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.MeasureTheory.Integral.DominatedConvergence
++
++/-! # C19Green Limit -/
++
++@[expose] public section
+@@ -16,0 +26 @@
++/-- Transverse Fourier coordinates divided by the refinement index. -/
+@@ -143 +153,2 @@
+-    simp only [he,add_zero,mul_comm (2:ℝ) (-ρ),mul_div_cancel_right₀ _ (by norm_num : (2:ℝ) ≠ 0)] at h
++    simp only [he,add_zero,mul_comm (2:ℝ) (-ρ),mul_div_cancel_right₀ _ (by norm_num :
++      (2:ℝ) ≠ 0)] at h
+@@ -172 +183,2 @@
+-  unfold c19FrequencySlice c19ShiftedFrequencySlice latticeSliceGreen latticeSliceRoot latticeSliceDiscriminant
++  unfold c19FrequencySlice c19ShiftedFrequencySlice latticeSliceGreen latticeSliceRoot
++    latticeSliceDiscriminant
+--- a/LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19GreenSlices.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,5 +6,13 @@
+-import LeanGravityDerivation.Stage2.C19Green
+-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+-import Mathlib.Analysis.SpecialFunctions.PolarCoord
+-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.C19Green
++public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
++
++/-! # C19Green Slices -/
++
++@[expose] public section
+@@ -19,0 +29 @@
++/-- Coefficient coupling adjacent axial slices at fixed transverse frequencies. -/
+@@ -23 +33,15 @@
+-set_option maxHeartbeats 2500000 in
++private theorem sum_c19_offsets (f : ℤ → ℤ → ℤ → ℝ) :
++    (∑ n : C19Neighbor, normalizedWeight n * f (c19Coord 0 n) (c19Coord 1 n) (c19Coord 2 n)) =
++      1/3 * (f 1 0 0 + f (-1) 0 0 + f 0 1 0 + f 0 (-1) 0 + f 0 0 1 + f 0 0 (-1)) +
++      1/6 * (f (-1) (-1) 0 + f (-1) 1 0 + f 1 (-1) 0 + f 1 1 0 +
++        f (-1) 0 (-1) + f (-1) 0 1 + f 1 0 (-1) + f 1 0 1 +
++        f 0 (-1) (-1) + f 0 (-1) 1 + f 0 1 (-1) + f 0 1 1) := by
++  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, ← add_assoc]
++  change 2/6 * f 1 0 0 + 2/6 * f (-1) 0 0 + 2/6 * f 0 1 0 +
++    2/6 * f 0 (-1) 0 + 2/6 * f 0 0 1 + 2/6 * f 0 0 (-1) +
++    1/6 * f (-1) (-1) 0 + 1/6 * f (-1) 1 0 + 1/6 * f 1 (-1) 0 +
++    1/6 * f 1 1 0 + 1/6 * f (-1) 0 (-1) + 1/6 * f (-1) 0 1 +
++    1/6 * f 1 0 (-1) + 1/6 * f 1 0 1 + 1/6 * f 0 (-1) (-1) +
++    1/6 * f 0 (-1) 1 + 1/6 * f 0 1 (-1) + 1/6 * f 0 1 1 = _
++  ring
++
+@@ -27,3 +51,5 @@
+-  unfold c19RadialSymbol c19SliceDiagonal c19SliceAdjacent
+-  norm_num [normalizedWeight, c19Weight, V2.c19PhaseAngle, c19Coord, Fin.sum_univ_succ,
+-    Real.cos_add, Real.cos_neg, Real.sin_neg]
++  unfold c19RadialSymbol c19SliceDiagonal c19SliceAdjacent V2.c19PhaseAngle
++  simp only [Fin.sum_univ_three]
++  rw [sum_c19_offsets (fun a b c => 1 - Real.cos (k 0 * a + k 1 * b + k 2 * c))]
++  simp only [Int.cast_neg, Int.cast_zero, Int.cast_one, mul_zero, mul_one, mul_neg,
++    zero_add, add_zero, Real.cos_add, Real.cos_neg, Real.sin_neg]
+@@ -56,0 +83 @@
++/-- Root used for the decaying solution of the axial slice recurrence. -/
+@@ -58,0 +86 @@
++/-- Axial Green sequence obtained from the slice root and discriminant. -/
+@@ -215,0 +244 @@
++/-- Closed frequency interval from −π to π. -/
+@@ -217,0 +247 @@
++/-- Product of the two transverse frequency intervals. -/
+@@ -219,0 +250 @@
++/-- Axial Green sequence at a given transverse frequency and diagonal shift. -/
+@@ -222,0 +254 @@
++/-- Axial frequency slice at zero shift. -/
+@@ -224,0 +257 @@
++/-- Transverse cosine factors multiplied by the shifted axial Green sequence. -/
+@@ -227,0 +261 @@
++/-- Slice wave for the unshifted radial operator. -/
+@@ -239 +273,2 @@
+-    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity [Real.pi_pos]),Real.rpow_neg_one,div_eq_mul_inv]
++    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity [Real.pi_pos]),Real.rpow_neg_one,
++      div_eq_mul_inv]
+@@ -289 +324,2 @@
+-  apply c19_frequency_pole_integrable.mono' (c19_shifted_wave_measurable shift i).aestronglyMeasurable
++  apply c19_frequency_pole_integrable.mono' (c19_shifted_wave_measurable shift
++    i).aestronglyMeasurable
+@@ -294 +329,0 @@
+-set_option maxHeartbeats 3000000 in
+@@ -296 +331,2 @@
+-    radialLaplacian infiniteGeometry (c19ShiftedSliceWave shift p) i + shift*c19ShiftedSliceWave shift p i =
++    radialLaplacian infiniteGeometry (c19ShiftedSliceWave shift p) i + shift*c19ShiftedSliceWave
++      shift p i =
+@@ -301,3 +337,7 @@
+-  unfold radialLaplacian c19ShiftedSliceWave c19SliceDiagonal c19SliceAdjacent
+-  norm_num [normalizedWeight,c19Weight,infiniteGeometry,c19Coord,Fin.sum_univ_succ,
+-    Int.cast_add,add_mul,Real.cos_add,Real.cos_neg,Real.sin_neg,sub_eq_add_neg]
++  unfold radialLaplacian
++  erw [sum_c19_offsets (fun a b c => c19ShiftedSliceWave shift p i -
++    Real.cos (((i 0 + a : ℤ) : ℝ) * p.1) * Real.cos (((i 1 + b : ℤ) : ℝ) * p.2) *
++      c19ShiftedFrequencySlice shift p (i 2 + c))]
++  unfold c19ShiftedSliceWave c19SliceDiagonal c19SliceAdjacent
++  simp only [Int.cast_add, Int.cast_neg, Int.cast_one, add_zero, add_mul,
++    one_mul, neg_mul, Real.cos_add, Real.cos_neg, Real.sin_neg, sub_eq_add_neg]
+@@ -309,0 +350 @@
++/-- Unshifted kernel obtained by transverse Fourier inversion. -/
+@@ -338 +379,2 @@
+-    radialLaplacian infiniteGeometry (c19ShiftedSliceKernel shift) i + shift*c19ShiftedSliceKernel shift i =
++    radialLaplacian infiniteGeometry (c19ShiftedSliceKernel shift) i +
++      shift*c19ShiftedSliceKernel shift i =
+@@ -363 +405,2 @@
+-  have hAdd : c*(∫ p, radialLaplacian infiniteGeometry (u p) i ∂μ) + shift*c19ShiftedSliceKernel shift i =
++  have hAdd : c*(∫ p, radialLaplacian infiniteGeometry (u p) i ∂μ) + shift*c19ShiftedSliceKernel
++    shift i =
+@@ -393 +436 @@
+-  show c * ((∫ p in c19FrequencySquare, Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)) *
++  change c * ((∫ p in c19FrequencySquare, Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)) *
+--- a/LeanPool/C19FieldSectors/Stage2/C19GreenSymmetry.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19GreenSymmetry.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,2 +6,10 @@
+-import LeanGravityDerivation.Stage2.C19GreenSlices
+-import Mathlib.MeasureTheory.Integral.DominatedConvergence
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.C19GreenSlices
++public import Mathlib.MeasureTheory.Integral.DominatedConvergence
++
++/-! # C19Green Symmetry -/
++
++@[expose] public section
+@@ -12,0 +22 @@
++/-- Exchange one transverse axis with the third coordinate axis. -/
+@@ -14,0 +25 @@
++/-- Site obtained by exchanging the selected transverse and axial coordinates. -/
+@@ -85 +96 @@
+-    (he : ∀ i, radialLaplacian infiniteGeometry u i+shift*u i = 0) (i : CubicSite) :
++    (he : ∀ i, radialLaplacian infiniteGeometry u i + shift * u i = 0) (i : CubicSite) :
+@@ -110 +121,3 @@
+-        exact mul_le_mul_of_nonneg_left (hLe _) (by unfold normalizedWeight; positivity [c19_weight_positive d])
++        exact mul_le_mul_of_nonneg_left (hLe _) (by
++          unfold normalizedWeight
++          positivity [c19_weight_positive d])
+--- a/LeanPool/C19FieldSectors/Stage2/C19PoissonIntegral.lean
++++ b/LeanPool/C19FieldSectors/Stage2/C19PoissonIntegral.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,3 +6,11 @@
+-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+-import Mathlib.Analysis.SpecialFunctions.PolarCoord
+-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
++public import Mathlib.Analysis.SpecialFunctions.PolarCoord
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
++
++/-! # C19Poisson Integral -/
++
++@[expose] public section
+@@ -13,0 +23 @@
++/-- Euclidean norm of a pair of transverse frequencies. -/
+@@ -15,0 +26 @@
++/-- Transverse Fourier profile exp(−r)/(2r) used in the continuum inversion. -/
+@@ -64 +75 @@
+-    have hh := (div_left_inj' hs.ne').1 h
++    have hh := (div_left_inj₀ hs.ne').1 h
+@@ -72 +83 @@
+-    <;> ring
++    ring
+@@ -100,2 +111,3 @@
+-    have h : Continuous (fun θ : ℝ => 1+(a*Real.cos θ+b*Real.sin θ)^2) := by fun_prop
+-    exact h.inv₀ (fun θ => by positivity)
++    apply Continuous.inv₀ (by fun_prop)
++    intro θ
++    positivity
+@@ -131 +143 @@
+-  <;> ring
++  ring
+@@ -221 +233,2 @@
+-        (show Continuous (fun p : ℝ × ℝ => Real.cos (a*p.1+c*p.2)) by fun_prop).aestronglyMeasurable)
++        (show Continuous (fun p : ℝ × ℝ => Real.cos (a*p.1+c*p.2)) by
++          fun_prop).aestronglyMeasurable)
+--- a/LeanPool/C19FieldSectors/Stage2/CorkscrewMaxwell.lean
++++ b/LeanPool/C19FieldSectors/Stage2/CorkscrewMaxwell.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module  -- shake: keep-all
++
++public import LeanPool.C19FieldSectors.Stage2.PopulatedFamily
++public import LeanPool.C19Maxwell.Maxwell
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/C19FieldSectors/Stage2/Extended.lean
++++ b/LeanPool/C19FieldSectors/Stage2/Extended.lean
+@@ -1 +1,14 @@
+-import LeanGravityDerivation.Stage2.PointSource
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.PointSource
++
++/-! # Extended -/
++
++@[expose] public section
+@@ -6,0 +20 @@
++/-- Finite superposition of translated C19 Green kernels weighted by source strength. -/
+@@ -10 +24 @@
+-theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i=0) :
++theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0) :
+@@ -41 +55,2 @@
+-    calc |potential cut p i| ≤ ∑ j ∈ cut, |c19SliceKernel (i-j)*p j| := Finset.abs_sum_le_sum_abs _ _
++    calc |potential cut p i| ≤ ∑ j ∈ cut, |c19SliceKernel (i-j)*p j| :=
++      Finset.abs_sum_le_sum_abs _ _
+@@ -44 +59,2 @@
+-               exact mul_le_mul_of_nonneg_right ((b _).trans (div_le_self hm (by linarith [lattice_radius_nonnegative (i-j)]))) (abs_nonneg _)
++               apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
++               exact (b _).trans (div_le_self hm (by linarith [lattice_radius_nonnegative (i-j)]))
+@@ -60,0 +77 @@
++/-- First variation of the local clock deficit with source strength scaled by mesh spacing. -/
+@@ -64,2 +81,2 @@
+-theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i=0)
+-    (a : ℝ) (ha : 0<a) (t : ℕ) :
++theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0)
++    (a : ℝ) (ha : 0 < a) (t : ℕ) :
+@@ -69 +86,2 @@
+-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝 (χref/19))) ∧
++        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝
++          (χref/19))) ∧
+@@ -81 +99 @@
+-    have hc := ((h.comp (h := fun s : ℝ => s/a) (0:ℝ) ds).const_mul a).deriv
++    have hc := ((h.comp 0 ds).const_mul a).deriv
+@@ -89 +107 @@
+-    have hc := (h.comp (h := fun s : ℝ => s/a) (0:ℝ) ds).deriv
++    have hc := (h.comp 0 ds).deriv
+--- a/LeanPool/C19FieldSectors/Stage2/FreeDiracSector.lean
++++ b/LeanPool/C19FieldSectors/Stage2/FreeDiracSector.lean
+@@ -0,0 +1,12 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module  -- shake: keep-all
++
++public import LeanPool.LatticeDiracDerivation.FieldBridge
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/C19FieldSectors/Stage2/PointSource.lean
++++ b/LeanPool/C19FieldSectors/Stage2/PointSource.lean
+@@ -1,2 +1,15 @@
+-import LeanGravityDerivation.Stage2.PopulatedFamily
+-import LeanGravityDerivation.Stage2.C19GreenAsymptotic
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.PopulatedFamily
++public import LeanPool.C19FieldSectors.Stage2.C19GreenAsymptotic
++
++/-! # Point Source -/
++
++@[expose] public section
+@@ -6,0 +20 @@
++/-- Rotating body history generated by the unshifted point-source kernel. -/
+@@ -13 +27,2 @@
+-    exact ((bound i).trans (div_le_self hm (by linarith [lattice_radius_nonnegative i]))).trans (by linarith)
++    exact ((bound i).trans (div_le_self hm (by linarith [lattice_radius_nonnegative i]))).trans
++      (by linarith)
+@@ -20 +35,2 @@
+-  apply (show Tendsto (fun i : Site => (latticeRadius i*c19SliceKernel i)*(latticeRadius i)⁻¹) cofinite (𝓝 0) by simpa using h).congr'
++  apply (show Tendsto (fun i : Site => (latticeRadius i*c19SliceKernel i)*(latticeRadius i)⁻¹)
++    cofinite (𝓝 0) by simpa using h).congr'
+@@ -31,0 +48 @@
++/-- Relative clock deficit of the point-source history. -/
+@@ -60 +77 @@
+-    (sep : Tendsto (fun j => spacing j*latticeRadius (offset j)) atTop (𝓝 d)) :
++    (sep : Tendsto (fun j => spacing j * latticeRadius (offset j)) atTop (𝓝 d)) :
+@@ -67 +84,2 @@
+-    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset j)/χref) ((0:ℝ)/spacing j) := by rwa [e]
++    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset
++      j)/χref) ((0:ℝ)/spacing j) := by rwa [e]
+@@ -84 +102,2 @@
+-  have point := raw.congr' (f₂ := fun j => deriv (fun s => relativeDent (s/spacing j) n (offset j)) 0) (by
++  have point := raw.congr' (f₂ := fun j => deriv (fun s => relativeDent (s/spacing j) n (offset
++    j)) 0) (by
+--- a/LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean
++++ b/LeanPool/C19FieldSectors/Stage2/PopulatedFamily.lean
+@@ -1 +1,14 @@
+-import LeanGravityDerivation.Stage2
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2
++
++/-! # Populated Family -/
++
++@[expose] public section
+@@ -7,2 +20 @@
+-
+-
++/-- A common finite positive bound on the profile and its normalized lattice Laplacian. -/
+@@ -11,0 +24 @@
++/-- Rotating two-field history determined by a spatial profile and its strength. -/
+@@ -24 +37,2 @@
+-theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Tendsto u cofinite (𝓝 0)) : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u s) ∧
++theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Tendsto u cofinite
++  (𝓝 0)) : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u s) ∧
+@@ -42,0 +57 @@
++/-- Fractional decrease of the magnitude clock relative to the ambient reading. -/
+@@ -64 +79,2 @@
+-    have e := (energy i).congr_of_eventuallyEq (f₁ := fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1)) i) (by
++    have e := (energy i).congr_of_eventuallyEq (f₁ := fun s => nativeEnergy (bodyHistory u s n)
++      (bodyHistory u s (n+1)) i) (by
+--- a/LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean
++++ b/LeanPool/C19FieldSectors/Stage2/SolidBallClock.lean
+@@ -1 +1,14 @@
+-import LeanGravityDerivation.Stage2.SolidBody
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.SolidBody
++
++/-! # Solid sphere clock response -/
++
++@[expose] public section
+@@ -23 +36 @@
+-theorem massive_ball_clock (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
++theorem massive_ball_clock (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
+@@ -42 +54,0 @@
+-
+--- a/LeanPool/C19FieldSectors/Stage2/SolidBody.lean
++++ b/LeanPool/C19FieldSectors/Stage2/SolidBody.lean
+@@ -1,2 +1,15 @@
+-import LeanGravityDerivation.Stage2.BodyContinuum
+-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.BodyContinuum
++public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
++
++/-! # Solid Body -/
++
++@[expose] public section
+@@ -11 +24,2 @@
+-def ballPosition (R : ℝ) (x : PhysicalSpace) := by
++/-- Physical position within the closed ball, extended by zero outside it. -/
++def ballPosition (R : ℝ) (x : PhysicalSpace) : PhysicalSpace := by
+@@ -17 +31,2 @@
+-  filter_upwards [ae_restrict_mem (μ:=volume) (s:=Metric.closedBall (0:PhysicalSpace) R) Metric.isClosed_closedBall.measurableSet] with x hx
++  filter_upwards [ae_restrict_mem (μ:=volume) (s:=Metric.closedBall (0:PhysicalSpace) R)
++    Metric.isClosed_closedBall.measurableSet] with x hx
+@@ -30 +45,2 @@
+-  have mp : MeasurePreserving e (volume : Measure PhysicalSpace) volume := volume.measurePreserving_sub_left y
++  have mp : MeasurePreserving e (volume : Measure PhysicalSpace) volume :=
++    volume.measurePreserving_sub_left y
+@@ -39 +55 @@
+-private theorem ball_bound {R : ℝ} (hR : 0<R) (x : PhysicalSpace) : ‖ballPosition R x‖ ≤ R := by
++private theorem ball_bound {R : ℝ} (hR : 0 < R) (x : PhysicalSpace) : ‖ballPosition R x‖ ≤ R := by
+@@ -47 +63 @@
+-theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
++theorem solid_ball (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -53 +69,2 @@
+-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
++        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝
++          (χref/19))) ∧
+@@ -61 +78,2 @@
+-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
++  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall
++    (0:PhysicalSpace) R).measure_lt_top.ne
+@@ -66 +84,2 @@
+-    filter_upwards [ball_positions_ae R, ae_restrict_of_ae (s:=Metric.closedBall 0 R) (volume.ae_ne y)] with x hx hn
++    filter_upwards [ball_positions_ae R, ae_restrict_of_ae (s:=Metric.closedBall 0 R)
++      (volume.ae_ne y)] with x hx hn
+@@ -78 +97 @@
+-theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
++theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
+@@ -89 +108,2 @@
+-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
++  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall
++    (0:PhysicalSpace) R).measure_lt_top.ne
+@@ -95 +115,2 @@
+-    have h := continuum_energy μ (ballPosition R) (ball_meas R) R (ball_bound hR) a ap mesh t f hf B bf
++    have h := continuum_energy μ (ballPosition R) (ball_meas R) R (ball_bound hR) a ap mesh t f
++      hf B bf
+--- a/LeanPool/C19FieldSectors/Stage2/SourceAudit.lean
++++ b/LeanPool/C19FieldSectors/Stage2/SourceAudit.lean
+@@ -1 +1,14 @@
+-import LeanGravityDerivation.Stage2.Extended
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.Extended
++
++/-! # Source Audit -/
++
++@[expose] public section
+@@ -6,0 +20 @@
++/-- Two-layer energy density at a site of a finite reciprocal C19 lattice. -/
+@@ -88 +102,2 @@
+-  have hEventually := (tendsto_order.1 (hVac.comp hInject.tendsto_cofinite)).2 (u i) (hL.trans_lt hi)
++  have hEventually := (tendsto_order.1 (hVac.comp hInject.tendsto_cofinite)).2 (u i)
++    (hL.trans_lt hi)
+@@ -118 +133,2 @@
+-    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1)) i) 0 = 0)
++    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n + 1))
++      i) 0 = 0)
+@@ -133 +149,2 @@
+-    (fun j => by rw [c19_radial_sub]; change FlatClock.L u j - FlatClock.L v j = 0; exact sub_eq_zero.mpr (row j).symm) i
++    (fun j => by rw [c19_radial_sub]; change FlatClock.L u j - FlatClock.L v j = 0; exact
++      sub_eq_zero.mpr (row j).symm) i
+--- a/LeanPool/C19FieldSectors/Stage2/Stencil.lean
++++ b/LeanPool/C19FieldSectors/Stage2/Stencil.lean
+@@ -3 +3,2 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
+@@ -5,2 +6,16 @@
+-import LeanGravityDerivation.Stage2.Extended
+-import Mathlib.Analysis.Calculus.Taylor
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19FieldSectors.Stage2.Extended
++public import Mathlib.Analysis.Calculus.Taylor
++
++/-! # Stencil
++
++The integer weights and the first and second moment identities originate in
++G. D. Partin's earlier [C19 Fourier formalization][dirac-fourier].
++
++[dirac-fourier]: https://github.com/gpartin/LeanDiracDerivation/blob/e2161e0936f181d4a5a9d49963a666f7cea42502/LeanDirac/C19Fourier.lean#L83-L104
++-/
++
++@[expose] public section
+@@ -12,0 +28 @@
++/-- Three real spatial coordinates used to differentiate the continuum test field. -/
+@@ -13,0 +30 @@
++/-- Unit vector of a continuum coordinate axis. -/
+@@ -15,0 +33 @@
++/-- Integer coordinate offset of a C19 bond viewed as a real vector. -/
+@@ -27,0 +46 @@
++/-- Integer bond weight, two on faces and one on edges. -/
+@@ -35,0 +55 @@
++/-- Weighted sum of the offsets along one coordinate axis. -/
+@@ -38,0 +59 @@
++/-- Weighted sum of products of two offset coordinates. -/
+@@ -132 +153,2 @@
+-    simpa [Function.comp_def] using (((ContinuousLinearMap.apply ℝ E v).hasFDerivAt).comp_hasDerivAt 0 h).deriv
++    simpa [Function.comp_def] using (((ContinuousLinearMap.apply ℝ E
++      v).hasFDerivAt).comp_hasDerivAt 0 h).deriv
+@@ -138,0 +161 @@
++/-- Weighted differences of a continuum field sampled at scaled C19 offsets. -/
+@@ -209 +232,2 @@
+-  simp [hn, normalizedWeight, smul_eq_mul, show (fun _ : Fin 3 => (0:ℝ)) = (0 : SpatialPoint) from rfl]
++  simp [hn, normalizedWeight, smul_eq_mul, show (fun _ : Fin 3 => (0:ℝ)) = (0 : SpatialPoint)
++    from rfl]
