@@ -1,0 +1,36 @@
+import LeanGravityDerivation.Stage2.PointSource
+
+namespace LeanEinstein.Stage2
+
+noncomputable section
+open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
+
+/-! ### Reusable weak-source response interface
+
+The static source calculation differentiates the native two-layer energy and
+the clock dent independently.  This structure packages those exact readouts
+for downstream metric and motion work without identifying either coefficient
+with an SI mass or an externally imposed force.
+-/
+
+def measuredSourceCoefficient : ℝ := 12 * D / χref
+
+structure MeasuredWeakSourceResponse (n : ℕ) where
+  energyDerivative : ∀ i,
+    HasDerivAt (fun s => nativeEnergy (history s n) (history s (n + 1)) i)
+      (if i = 0 then measuredSourceCoefficient else 0) 0
+  clockDerivative : ∀ i,
+    HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i / χref) 0
+  inverseDistanceLimit :
+    Tendsto (fun i => latticeRadius i * deriv (fun s => relativeDent s n i) 0)
+      cofinite (𝓝 (measuredSourceCoefficient / (4 * Real.pi * (12 * D))))
+
+theorem measuredWeakSourceResponse (n : ℕ) : MeasuredWeakSourceResponse n := by
+  obtain ⟨energy, clock, limit⟩ := measured_point_response n
+  refine ⟨?_, clock, ?_⟩
+  · intro i
+    simpa [measuredSourceCoefficient] using energy i
+  · simpa [measuredSourceCoefficient] using limit
+
+end
+end LeanEinstein.Stage2

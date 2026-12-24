@@ -20,6 +20,7 @@ import LeanGravityDerivation.Stage2.C19PoissonIntegral
 import LeanGravityDerivation.Stage2.Extended
 import LeanGravityDerivation.Stage2.PointSource
 import LeanGravityDerivation.Stage2.PopulatedFamily
+import LeanGravityDerivation.Stage2.MeasuredBalance
 import LeanGravityDerivation.Stage2.SolidBallClock
 import LeanGravityDerivation.Stage2.SolidBody
 import LeanGravityDerivation.Stage2.SourceAudit
@@ -46,6 +47,7 @@ run_cmd do
     "LeanGravityDerivation.Stage2.Extended",
     "LeanGravityDerivation.Stage2.PointSource",
     "LeanGravityDerivation.Stage2.PopulatedFamily",
+    "LeanGravityDerivation.Stage2.MeasuredBalance",
     "LeanGravityDerivation.Stage2.SolidBallClock",
     "LeanGravityDerivation.Stage2.SolidBody",
     "LeanGravityDerivation.Stage2.SourceAudit",
