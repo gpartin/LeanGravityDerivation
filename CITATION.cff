@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanGravityDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+preferred-citation:
+  type: report
+  title: Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action
+  authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: https://orcid.org/0009-0004-0327-6528
+  year: 2026
+  doi: 10.5281/zenodo.24899715
+  url: https://doi.org/10.5281/zenodo.24899715
+  version: V1.0

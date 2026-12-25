@@ -1,5 +1,13 @@
 # LeanGravityDerivation
 
+## Research paper
+
+Greg D. Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715). [Download paper (PDF)](paper/LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf).
+
+This is the original Stage 2 manuscript for the same weak-source clock proof, first archived at C19FieldSectors commit e30a7ca6ec72e5f1f3bb55879993af4def112fe8 and integrated in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194). [PR #1396](https://github.com/LeanPool/lean-pool/pull/1396) relocated the clock/Green-function results to LeanGravityDerivation, upstream commit dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d. The paper's independent Maxwell and Dirac preparations remain historical context; the DOI identifies the original paper, not a new archive of this checkout.
+
+The archived paper is reproduced unchanged under its [paper-specific license](paper/NOTICE.md). The repository code retains its own license.
+
 This project owns the C19 clock response, lattice Green function and
 inverse-distance limit for the specified sources. The body construction
 connects the free histories at each mesh to the clock dent and source energy.
