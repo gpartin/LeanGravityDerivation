@@ -1,0 +1,57 @@
+{
+  "paper_title": "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action",
+  "version": "V1.1",
+  "prior_version_doi": "10.5281/zenodo.24899715",
+  "concept_doi": "10.5281/zenodo.24899714",
+  "license": "CC BY-NC-ND 4.0",
+  "source": {
+    "repo": "https://github.com/gpartin/LeanGravityDerivation",
+    "commit": "74b436532a45665b8e94b6b01970c58dbea0e308",
+    "owner_pr": "https://github.com/gpartin/LeanGravityDerivation/pull/6",
+    "tested_head": "e49e7bffef58e2131b57788f9062aade884974c2",
+    "leanpool_pr": "https://github.com/LeanPool/lean-pool/pull/1674",
+    "leanpool_merge": "64bba6db5b5be88c4f89539444186f89f236a95a",
+    "lean": "4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "c19core": "08d4e14fc0b26857a08f631224cb58794a5abeae",
+    "parity_receipt": "publication/newton-shell-parity.json"
+  },
+  "verification": {
+    "command": "python verify.py --packages=.lake/package-overrides.json",
+    "method": "C19Workspace exact shared mathlib cache, compiled environment audit; merged proof tree identical to tested head",
+    "local_jobs": 7371,
+    "modules": 29,
+    "result": "PASS",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ci_runs": [
+      "https://github.com/gpartin/LeanGravityDerivation/actions/runs/52147165025",
+      "https://github.com/gpartin/LeanGravityDerivation/actions/runs/52147221658"
+    ],
+    "ci_result": "PASS both exact-head proof checks"
+  },
+  "artifacts": {
+    "LFM_PAPER_121_LeanGravity_Shell_v1.1.0.pdf": {
+      "sha256": "e4791cb0e43f4bf7a8f1910378842535c8d343532d7f9b40475eabefd84c2c01",
+      "bytes": 384183
+    },
+    "LFM_PAPER_121_LeanGravity_Shell_v1.1.0.tex": {
+      "sha256": "0fb9d6ac652de997319c69e6bea64e03fce99271e4e1d583d94d4c3662286378",
+      "bytes": 43948
+    }
+  },
+  "historical_original": {
+    "tex_sha256": "e9a8ed2d1f55224027e67838d794b403034f021d508d045cae46d7ab11df3ae6",
+    "pdf_sha256": "1f9b98ced1a42dc854c0bc70329d2566c3176b745947bd9f72ab1d5ad632e901"
+  },
+  "pdf_validation": {
+    "pages": 13,
+    "external_uris": 29,
+    "exact_owner_link_checked": true,
+    "no_undefined_references": true,
+    "no_overfull_boxes": true
+  }
+}

@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# Preserve the exact published manuscript and reproducibility receipt bytes.
+paper/LFM_PAPER_121_LeanGravity_Shell_v1.1.0.tex -text !eol
+paper/REPRODUCIBILITY-v1.1.0.json -text !eol
