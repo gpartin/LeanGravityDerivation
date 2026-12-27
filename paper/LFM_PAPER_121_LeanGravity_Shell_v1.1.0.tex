@@ -1,0 +1,889 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{hyperref}
+% References use standard amsmath eqref and ref for portable compilation.
+
+\definecolor{lfmblue}{HTML}{214761}
+\definecolor{lfmteal}{HTML}{2D6F73}
+\definecolor{lfmgreen}{HTML}{477A55}
+\definecolor{lfmgray}{HTML}{626B73}
+\definecolor{lfmlight}{HTML}{EDF3F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=lfmblue,
+  citecolor=lfmteal,
+  urlcolor=lfmteal,
+  pdftitle={Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action},
+  pdfauthor={Greg D. Partin}
+}
+
+\setlist{itemsep=0.25em,topsep=0.5em}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Nnineteen}{\mathcal{N}_{19}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\bfseries Machine-Checked Weak-Field Clock Sourcing\\
+from a Directed C19 Lattice Action\\[0.45em]
+\large A Lean 4 Stage-2 derivation toward an Einstein limit,\\
+with scoped vacuum Maxwell and free Dirac sectors}
+\author{Greg D. Partin\\
+\small LFM Research, Los Angeles, California, USA\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 27, 2026 \quad Version 1.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a Lean 4 formalization of a static weak-source result for a local,
+two-field action on a directed C19 cubic stencil. Each lattice site
+carries complex three-component fields $\Psi_i,\chi_i\in\C^3$. The action
+contains a sixth-power radial well, an antisymmetric $\chi\wedge\Psi$ area
+coupling, and a direct C19 $\chi$ spring. Lean verifies the finite-lattice
+variation, the reciprocal centered equations, and an explicitly prepared
+rotating populated family that solves those equations.
+
+On that family, the derivative of the native two-layer energy is proportional
+to the C19 Laplacian of the fractional $\chi$-magnitude deficit. A lattice
+Green-function theorem, uniqueness, and fixed-physical-scale mesh refinement
+then give, in the weak (distributional) sense,
+\[
+  \Delta\Phi=\frac{\rho_E}{12D},\qquad
+  d(y)=\int\frac{\dd E(x)}{4\pi(12D)\lVert y-x\rVert},\qquad \Phi=-d,
+\]
+for the declared clock readout and the measured first-order excess energy.
+The result includes bounded extended sources, every observation point of a
+uniform solid ball, and the inverse-distance far field. From the same action,
+separate hypotheses yield a source-free circular Maxwell branch and a bridge
+to the previously formalized free Dirac sector; both have continuum speed
+$\sqrt{12}$ in the chosen lattice units.
+
+Version 1.1 extends the weak-source clock sector to a uniform positively
+weighted spherical shell and a separately evolved central point source of
+exactly the same measured first-order excess energy. For the prepared V3.7
+family, every interior detector converges to the same nonzero clock deficit;
+exterior detectors agree with the equal-energy point preparation. Cone-volume
+weights yield the classical spherical shell integral; the native source-to-clock
+handoff and a uniform finite-spacing error away from the surface are machine
+checked. The negative derivative of the limiting potential is zero in the
+cavity and inverse-square outside, not a theorem of material acceleration.
+
+The formal result is deliberately narrower than a derivation of Einstein's
+field equations. The background amplitude is prepared initial data, the
+population is chosen to satisfy the native Euler row, and identifying
+$\lVert\chi\rVert/19$ with a physical clock still requires an independent
+operational argument. Spatial geometry, momentum and stress closure, generic
+source formation, radiative gravity, observational calibration, and the full
+Einstein equation remain open. The contribution is therefore a
+machine-checked weak-field source-and-continuum theorem for a specified
+lattice family, not a claim of general-relativistic closure.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lean 4; formalized physics; lattice field theory;
+discrete Green function; weak field; Poisson limit; spherical shell theorem;
+emergent gravity; C19 stencil.
+
+\section{Purpose and claim boundary}
+
+The long-term program is to test whether familiar continuum laws can be read
+from a local discrete substrate without placing those laws into the update
+rule. Einstein's field equation is the eventual gravitational target,
+\begin{equation}
+  G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G\,T_{\mu\nu},
+  \label{eq:einstein-target}
+\end{equation}
+but it is not a theorem of the present release. The completed formal chain
+stops earlier: it derives one static, first-order energy-source law for a
+declared clock observable on a prepared family, and proves the corresponding
+three-dimensional Green-function and continuum statements. Version 1.1
+preserves the original Stage-2 content~\cite{Paper121v1} and adds the
+spherical-shell clock result accepted in LeanPool PR 1674~\cite{LeanPool1674}.
+The original joint light and matter sectors remain historical statements
+under their original hypotheses. Einstein's original theory~\cite{Einstein1916} provides the target context; it is not used
+as an axiom in the Lean development.
+
+This distinction is essential. The proof establishes more than a numerical
+fit: the lattice equations, energy accounting, source relation, discrete
+uniqueness, and continuum limits are machine checked. It establishes less
+than general relativity: no spacetime metric or Einstein tensor is inserted
+or reconstructed in the released stages. The status ladder is shown in
+Fig.~\ref{fig:stages}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm,
+  done/.style={draw=lfmgreen,fill=lfmgreen!12,rounded corners,text width=0.86\linewidth,inner sep=7pt,align=left},
+  open/.style={draw=lfmgray,fill=black!3,rounded corners,text width=0.86\linewidth,inner sep=7pt,align=left},
+  arrow/.style={-{Latex[length=2.3mm]},thick,draw=lfmgray}
+]
+\node[done] (s1) {\textbf{Stage 1 -- released:} vary the action; prove reciprocal centered equations and admissible native histories.};
+\node[done,below=of s1] (s2) {\textbf{Stage 2 -- released:} weak clock-source and Green limits, shell extension; scoped vacuum Maxwell and free Dirac sectors.};
+\node[open,below=of s2] (s3) {\textbf{Stage 3 -- open:} reconstruct spatial geometry from wave-built clocks, rulers, and signals on the same histories.};
+\node[open,below=of s3] (s4) {\textbf{Stage 4 -- open:} derive the remaining leading momentum and stress observables.};
+\node[open,below=of s4] (s5) {\textbf{Stage 5 -- open:} assemble and test the sourced static weak-field Einstein equation.};
+\draw[arrow] (s1)--(s2);
+\draw[arrow] (s2)--(s3);
+\draw[arrow] (s3)--(s4);
+\draw[arrow] (s4)--(s5);
+\end{tikzpicture}
+\caption{Release boundary of the LeanEinsteinDerivation program. Green boxes
+are in the public Stage-2 release; gray boxes are not claimed here.}
+\label{fig:stages}
+\end{figure}
+
+\section{Native fields, geometry, and action}
+\label{sec:action}
+
+Each site $i$ of a reciprocal cubic lattice carries
+\begin{equation}
+  \Psi_i,\chi_i\in\C^3,
+  \qquad \chi_0=19,
+  \qquad B=1,
+  \qquad \kappa=19.
+\end{equation}
+The C19 neighborhood has six face neighbors of weight $2$ and twelve edge
+neighbors of weight $1$. The action sums all 18 directed incidences, so each
+undirected physical bond occurs in both orientations. The number 19 labels
+one center, six face directions, and twelve edge directions; it is not an SI
+calibration.
+
+Define the densities and antisymmetric product
+\begin{equation}
+  \rho_{\Psi,i}=\Psi_i^\dagger\Psi_i,
+  \qquad
+  \rho_{\chi,i}=\chi_i^\dagger\chi_i,
+  \qquad
+  W_i=\chi_i\wedge\Psi_i.
+\end{equation}
+In the Lean source, $\wedge$ is stored as the three independent components of
+the antisymmetric product. With $L=T-U$,
+\begin{align}
+T={}&\frac12\sum_i\lVert\dot\Psi_i\rVert^2
+     +\frac12\sum_i\lVert\dot\chi_i\rVert^2,\\
+U_{\mathrm{local}}={}&\sum_i\left[
+  \frac{(\rho_{\chi,i}-\chi_0^2)^6}{4\chi_0^8}
+  +\frac12\rho_{\chi,i}\rho_{\Psi,i}
+  +\frac14\rho_{\Psi,i}^2\right],\\
+U_{\mathrm{area}}={}&\sum_i\sum_{n\in\Nnineteen}
+  \frac{w_n}{2\chi_0^2}\lVert W_{i+n}-W_i\rVert^2,\\
+U_{\chi\mathrm{-spring}}={}&\sum_i\sum_{n\in\Nnineteen}
+  \frac{w_n}{2}\lVert\chi_{i+n}-\chi_i\rVert^2,\\
+U={}&U_{\mathrm{local}}+U_{\mathrm{area}}+U_{\chi\mathrm{-spring}}.
+\label{eq:action}
+\end{align}
+This is the V3.7 action in the formal repository and the algebraic action
+documented as the Paper 45 v40.5 area-plus-spring framework~\cite{PartinPaper45}.
+It differs from the earlier v40.3 action by its sixth-power density well and
+its direct $\chi$ spring. Results proved for either action are not silently
+transferred to the other.
+
+Let
+\begin{equation}
+  S_i=\rho_{\Psi,i}+\rho_{\chi,i},\qquad
+  G_i=\sum_{n\in\Nnineteen}w_n(W_i-W_{i+n}),\qquad
+  H_i=\sum_{n\in\Nnineteen}w_n(\chi_i-\chi_{i+n}).
+\end{equation}
+Real-coordinate variation of the real and imaginary field components gives
+\begin{align}
+\ddot\Psi_i={}&-S_i\Psi_i-\frac{2}{\chi_0^2}
+  (G_i\mathbin{\times}\chi_i^*),
+\label{eq:gov1}\\
+\ddot\chi_i={}&-\left[\rho_{\Psi,i}
+  +\frac{3(\rho_{\chi,i}-\chi_0^2)^5}{\chi_0^8}\right]\chi_i
+  -\frac{2}{\chi_0^2}(\Psi_i^*\mathbin{\times}G_i)-2H_i.
+\label{eq:gov2}
+\end{align}
+The bond-force factors of two follow from directed double enumeration. A
+centered update reads one committed layer and writes both next fields
+synchronously:
+\begin{equation}
+  q_i^{m+1}=2q_i^m-q_i^{m-1}+(\Delta t)^2a_i(q^m),
+  \qquad q=(\Psi,\chi).
+\end{equation}
+No metric register, Poisson solver, external force, held source, or third
+evolution equation appears in this native action.
+
+\section{Formal architecture}
+
+The development separates three logical layers:
+\begin{enumerate}
+  \item \textbf{Substrate layer.} The action, C19 incidence structure,
+  finite variations, and centered recurrence are expressed directly in Lean.
+  \item \textbf{Operational layer.} A family of exact histories is selected,
+  and the scalar readout $\lVert\chi\rVert/19$ is declared as the clock
+  observable for this stage. Native two-layer energy is read from the same
+  fields and action.
+  \item \textbf{Continuum layer.} Source strength is differentiated on each
+  mesh, physical geometry is held fixed, and the mesh spacing tends to zero.
+  A continuum potential is then inferred from the convergent readouts.
+\end{enumerate}
+The direction is substrate $\to$ readout $\to$ continuum law. The continuum
+Poisson equation is not used as the lattice update.
+
+Stage 1 proves, on every finite reciprocal C19 lattice and every nonzero time
+step, that stationarity under all independent complex $\Psi$ and $\chi$
+variations is equivalent to both centered equations. It also checks the
+incoming and outgoing copies of every directed bond. On the infinite cubic
+lattice, the local energy expression used in Stage 2 is identified with the
+finite action's kinetic-plus-potential allocation.
+
+\section{Prepared rotating family and declared clock}
+\label{sec:family}
+
+The weak-source theorem is not a statement about every solution of
+Eqs.~\eqref{eq:gov1} and \eqref{eq:gov2}. It uses a prepared rotating populated family. Let
+\begin{equation}
+  A=\frac{7565233}{500000}=15.130466,
+  \qquad
+  w(y)=\frac{3(y-19^2)^5}{19^8},
+  \qquad
+  m=w'(A^2)=\frac{15(A^2-19^2)^4}{19^8}.
+\end{equation}
+The amplitude $A$ is initial-state data. It was selected during a finite
+redshift comparison and is not derived from the action. Define
+\begin{equation}
+  p_0=\frac{mA^2-w(A^2)}{\tfrac32(1-m)},
+  \qquad K=p_0+w(A^2),
+  \qquad D=A^2+\frac32p_0.
+\label{eq:background}
+\end{equation}
+Lean proves positivity of the relevant quantities and the cancellation
+identity
+\begin{equation}
+  mD=K+\frac12p_0.
+\label{eq:cancellation}
+\end{equation}
+
+For a bounded lattice profile $u_i$ and sufficiently small source parameter
+$s$, set
+\begin{equation}
+  r_s(i)=A-su_i,
+  \qquad
+  p_s(i)=K-w(r_s(i)^2)+\frac{12s(\mathcal{L}_{19}u)_i}{r_s(i)},
+\label{eq:prepared-family}
+\end{equation}
+where $\mathcal{L}_{19}$ is the positive normalized C19 operator. The
+population formula is not an independent force law: it is the unique
+site-by-site value that makes the radial Euler row vanish on this ansatz.
+Lean proves an open interval around $s=0$ on which radii, populations, and
+centered phase rates remain positive and the complete histories freely obey
+the released recurrence at every committed layer.
+
+The Stage-2 clock is the declared magnitude readout
+\begin{equation}
+  C_s(i)=\frac{r_s(i)}{19},
+  \qquad d_s(i)=\frac{A-r_s(i)}{A}=\frac{s u_i}{A}.
+\label{eq:clock}
+\end{equation}
+Lean separately proves that the $\chi$ phase advances by a common multiplier
+throughout this family. What remains unproved is that a freely running
+inhabitant clock made from the same waves must read $C_s$. Accordingly, the
+paper calls $C_s$ the \emph{declared clock readout}, not proper time.
+
+\section{Native energy and the weak source identity}
+
+For adjacent time layers $q^m,q^{m+1}$, the local energy allocates both kinetic
+terms, the onsite term, and all outgoing directed bonds. Summing it on a
+finite lattice exactly recovers $T+U$. Energy conservation for arbitrary
+discrete histories is a separate question; the theorem here uses the exact
+allocation identity.
+
+On the rotating family, differentiating the complete local energy at $s=0$
+gives
+\begin{equation}
+  E_{1,i}:=\left.\frac{\partial E_i(s)}{\partial s}\right|_{s=0}
+  =\frac{12D}{A}(\mathcal{L}_{19}u)_i.
+\label{eq:source-identity}
+\end{equation}
+The direct $\chi$-spring energy starts at second order about the homogeneous
+reference, while the onsite and kinetic contributions combine through
+Eq.~\eqref{eq:cancellation}. The exterior-area term vanishes on the aligned
+family. This yields the first-order source law
+\begin{equation}
+  \mathcal{L}_{19}d_1=\frac{E_1}{12D},
+  \qquad d_1=\left.\frac{\partial d_s}{\partial s}\right|_{s=0}.
+\label{eq:lattice-poisson}
+\end{equation}
+
+The construction in Eq.~\eqref{eq:prepared-family} is an existence result: a
+population is prepared so that the selected profile is an exact solution.
+To remove the concern that a Green profile alone creates the conclusion, the
+formalization proves a converse. Any bounded, decaying tangent in the
+admitted family whose measured first-order energy has finite support is
+uniquely determined by that measured source and its value at infinity. The
+proof uses a C19 maximum principle to show that a decaying homogeneous
+remainder vanishes. This strengthens the source relation within the family,
+but it still does not show that generic compact matter dynamically relaxes
+into the family.
+
+\section{Green function, mesh scaling, and continuum limit}
+\label{sec:continuum}
+
+Let $a>0$ be the lattice spacing. A fixed physical source is represented by
+lattice strength $s/a$; multiplication by $a$ converts the derivative of
+native site energy into cell energy, and division by $a^3$ gives energy
+density. The exact mesh identity is
+\begin{equation}
+  \frac{\mathcal{L}_{19}d_a(i)}{a^2}
+  =\frac{\rho_{E,a}(i)}{12D}.
+\label{eq:mesh-poisson}
+\end{equation}
+Thus refinement does not merely add cubes to a changing problem. The source
+geometry, observation point, and physical source measure are fixed while
+$a\to0$.
+
+The formal chain proves the fundamental-solution row, symmetry, positivity,
+inverse-distance bound, and decay of the C19 Green kernel. For bounded
+extended sources it proves weak convergence of cell energies and clock
+curvatures against bounded continuous test functions. An independent smooth
+test establishes that the scaled C19 stencil converges to minus the trace of
+the ordinary Hessian. Combining the sign convention
+$\mathcal{L}_{19}\to-\Delta$ with $\Phi=-d$ gives, in the weak/distributional
+sense formalized by the preceding test-function theorem,
+\begin{equation}
+  \Delta\Phi=\frac{\rho_E}{12D}.
+\label{eq:continuum-poisson}
+\end{equation}
+Here $\rho_E$ denotes the energy-source measure, or its density when one
+exists. For a finite positive energy measure $E$,
+\begin{equation}
+  d(y)=\int_{\R^3}\frac{\dd E(x)}{4\pi(12D)\lVert y-x\rVert},
+  \qquad
+  \lim_{\lVert y\rVert\to\infty}\lVert y\rVert d(y)
+  =\frac{E(\R^3)}{4\pi(12D)}.
+\label{eq:green-continuum}
+\end{equation}
+These are the numerical equations that emerge in the released chain. Their
+coupling is fixed in native units by the prepared background through $D$.
+No identification with Newton's $G$ or SI units is made.
+
+For a uniform solid ball of any positive radius, Lean discharges the
+integrability and convergence hypotheses at every observation point,
+including the center, surface, and exterior. The interior profile depends on
+the energy distribution; only the far coefficient depends solely on total
+energy. This is a weak-source derivative on each mesh followed by a mesh
+limit, not a finite-strength nonlinear Schwarzschild theorem.
+
+
+\section{A uniform shell and a matched point preparation}
+\label{sec:shell}
+
+The classical Newton shell theorem states that the potential inside a
+uniform hollow spherical shell is constant, and its exterior field is
+that of a central point mass~\cite{TatumShell}. Its continuum integral is
+not new mathematics. The new question here is whether the \emph{native}
+weak-source clock readout of the prepared C19 family has that behavior,
+with the shell and point profiles obtained independently and compared by
+their measured first-order excess energy rather than by prescribing equal
+clock fields. The extension accepted in LeanPool PR
+1674~\cite{LeanPool1674} addresses exactly that question.
+
+\subsection{Fix the geometry and match measured energy}
+
+Let $R>0$ be fixed and $S^2\subset\R^3$ the unit sphere. The Lean construction
+uses the rotation-invariant measure $\sigma$ on $S^2$ derived from Euclidean
+cone volume, with $\sigma(S^2)=4\pi$. Push it forward along
+$X_R(u)=Ru$ for $u\in S^2$. For the point comparator, use the same total
+measure $\sigma(S^2)$ assigned to the origin, independent of detector.
+The shell weights are uniform; the pushforward has fixed total measure
+rather than a change in total load with $R^2$.
+
+At every positive lattice spacing $a$, each source is assigned by the
+physical cell containing its position. The two Green profiles and their
+populations are prepared independently using Eq.~\eqref{eq:prepared-family}.
+At a fixed mesh the native histories use strength $s/a$ and freely obey
+the centered V3.7 update at sufficiently small $s$ around zero. The
+material population remains positive and both histories approach the same
+declared clock at spatial infinity, $A/19$.
+
+Write $\mathcal E$ for the measured first-order excess energy obtained
+by differentiation at $s=0$, with the mesh scaling of section 6.
+The theorem \texttt{matched\_measured\_mass} equates summed measured
+derivatives for the two preparations at every mesh and readout epoch:
+\begin{equation}
+ M:=\mathcal E_{\rm shell}(\R^3)
+  =\mathcal E_{\rm point}(\R^3)
+  =\frac{12D}{A}\,\sigma(S^2)>0.
+ \label{eq:shellmass}
+\end{equation}
+Here $A,D$ are the fixed reference coefficients defined earlier.
+This is a positive \emph{measured excess-energy derivative}, not a
+calibration to a material mass in kilograms. The native evolution
+theorem \texttt{shell\_and\_point\_free} retains the open-neighborhood
+qualification on source strength at each mesh.
+
+\subsection{Evaluate the spherical kernel}
+
+Set $r=\lVert y\rVert$ for a fixed detector $y$ off the shell,
+and $C_M=M/[4\pi(12D)]$. The native continuum handoff represents the
+shell clock-deficit tangent by the reciprocal-distance Green kernel.
+The measure construction proves, rather than presupposes, the uniform
+angular weights. Its height coordinate $u_1$ has distribution $2\pi$
+times Lebesgue measure restricted to $[-1,1]$. Rotational invariance of
+the measure reduces the integral at any detector to an axial one:
+\begin{align}
+ I_R(y)&=\int_{S^2}\frac{\dd\sigma(u)}{\lVert y-Ru\rVert}\nonumber\\
+ &=2\pi\int_{-1}^1
+    \frac{\dd v}{\sqrt{r^2+R^2-2rRv}}
+   =\frac{4\pi}{\max(r,R)},\qquad r\ne R .
+ \label{eq:shellkernel}
+\end{align}
+The center $r=0$ is included. The angular integral and cone-volume
+measure are verified in Lean, with $R>0$ and the detector separated
+from the shell. The surface itself is outside the theorem.
+
+For any positive sequence $a_n\to0$ of mesh spacings and any fixed
+readout epoch $t$, denote the fractional clock-deficit derivatives in
+the containing cell of a detector by $d_{R,n}(y)$ and $d_{P,n}(y)$
+for the shell and point source, respectively. The theorem
+\texttt{clock\_limit} gives
+\begin{equation}
+ \lim_{n\to\infty} d_{R,n}(y)=
+ \frac{C_M}{\max(r,R)}
+ =\begin{cases} C_M/R,&0\le r<R,\\ C_M/r,&r>R.\end{cases}
+ \label{eq:shellclock}
+\end{equation}
+In the normalization of Eq.~\eqref{eq:shellmass}, $C_M=1/A$.
+The point preparation independently has limit $C_M/r$ at all
+nonzero radii. Therefore the cavity deficit is nonzero relative to the
+remote reference, although the \emph{difference} between any two cavity
+clock tangents vanishes:
+\begin{align}
+ \lim_{n\to\infty}\{d_{R,n}(x)-d_{R,n}(y)\}&=0,
+ &&\lVert x\rVert,\lVert y\rVert<R,\nonumber\\
+ \lim_{n\to\infty}\{d_{R,n}(y)-d_{P,n}(y)\}&=0,
+ &&\lVert y\rVert>R .
+ \label{eq:shellcomparison}
+\end{align}
+These universally quantified detector comparisons form the theorem
+\texttt{newton\_shell} in the namespace\par\noindent\texttt{LeanEinstein.Stage2.NewtonShell}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=2.25cm]
+ \fill[lfmlight] (0,0) rectangle (1,1.06);
+ \draw[->] (0,0) -- (3.25,0) node[right] {$r/R$};
+ \draw[->] (0,0) -- (0,1.2) node[above] {$d/(C_M/R)$};
+ \draw[densely dashed,lfmgray] (1,0)--(1,1.08)
+   node[above,black,font=\small] {shell surface};
+ \draw[very thick,lfmteal] (0,1)--(0.985,1);
+ \draw[very thick,lfmblue,domain=1.015:3.12,samples=100]
+   plot (\x,{1/\x});
+ \draw[fill=white,lfmteal] (1,1) circle [radius=1.5pt];
+ \foreach \x in {1,2,3} \draw (\x,.018)--(\x,-.018) node[below] {\x};
+ \draw (.04,1)--(-.04,1) node[left] {1};
+ \node[font=\small,lfmteal] at (.48,.83) {cavity};
+ \node[font=\small,lfmblue] at (2.03,.66) {exterior $1/r$};
+\end{tikzpicture}
+\caption{Normalized limiting fractional clock deficit from Eq.~\eqref{eq:shellclock}.
+The open circle marks the excluded shell surface, not a proof of a jump.
+This is a schematic of the theorem, not measured data.}
+\label{fig:shellclock}
+\end{figure}
+
+\subsection{Uniform control and direct readout checks}
+
+Given any positive margin $\delta$ from the shell and tolerance
+$\varepsilon>0$, \texttt{uniform\_shell\_clock} supplies a positive
+mesh threshold $a_*$ so that every $0<a<a_*$, every readout epoch and
+every detector with $|r-R|\ge\delta$ obeys
+\begin{equation}
+ \left|d_{R,a}(y)-\frac{C_M}{\max(r,R)}\right|
+ \le\varepsilon\,\sigma(S^2).
+ \label{eq:shelluniform}
+\end{equation}
+This controls two cavity tangents within twice the bound when both
+stay at least $\delta$ from the wall. The cone-volume weighting,
+separation, lattice Green kernel refinement and cell rounding are
+accounted for by the uniform-error theorems; no approximate
+cancellation of only a few lattice cells substitutes for the limit.
+
+The explicit unit-radius witness uses $a_n=(n+1)^{-1}$. Two off-center
+detectors $(1/2,0,0)$ and $(-1/5,3/10,0)$ each agree in the limit with the
+center. Exterior detectors $(0,2,0)$ and $(1,2,2)$ have radii $2$ and
+$3$; each agrees with the separately evolved point source at its own
+location and the limiting deficits have ratio $3:2$.
+
+With the original sign convention $\Phi=-d$, Eq.~\eqref{eq:shellclock}
+implies
+\begin{equation}
+ -\frac{\dd\Phi}{\dd r}=
+ \begin{cases}
+ 0,&r<R,\\ -C_M/r^2,&r>R .
+ \end{cases}
+ \label{eq:shellfield}
+\end{equation}
+The theorem \texttt{radial\_field} establishes the negative radial
+derivative of a limiting potential, not the measured acceleration of a
+test body. Neither finite-strength shell formation, general moving
+sources, operational proper time, calibrated Newton's constant, material
+free fall, general relativity nor empirical agreement has been proved.
+The order of limits remains differentiation at zero strength on each mesh,
+then fixed-geometry refinement. The shell result adds a native
+measured-energy comparison and controlled clock limit to the earlier
+source law, not an extra governing equation.
+
+
+\section{Scoped light and matter sectors from the same action}
+
+The original Version 1.0 public Stage-2 theorem packages three sectors
+because they share the same native action, not because one common
+microscopic state simultaneously realizes all three. These historical
+light and matter statements remain under their original hypotheses; the
+new shell proof belongs to the relocated owner clock-sector project.
+
+\subsection{Vacuum Maxwell branch}
+
+A four-face circular ``corkscrew'' launch with $\Psi=0$ and nonzero $\chi$
+solves the native update on a selected axis and transverse internal frame.
+The exact lattice dispersion has a long-wave group speed $\sqrt{12}$. In the
+continuum limit, the measured fields satisfy
+\begin{equation}
+  \partial_t B=-\nabla\times E,
+  \qquad
+  \partial_t E=12\,\nabla\times B,
+  \qquad
+  \nabla\cdot E=\nabla\cdot B=0.
+\end{equation}
+This is a source-free solution for either handedness along the selected axis,
+consistent with Maxwell's vacuum equations~\cite{Maxwell1865}. It does not
+derive charged sources, a universal internal-to-spatial frame map, or the
+general sourced Maxwell system.
+
+\subsection{Free Dirac branch}
+
+The formalization proves equality of the complete local action with a pinned
+revision of LeanDiracDerivation before taking its quadratic limit. It then
+imports the free transverse Dirac certificate, including the C19 spatial
+symbol and its finite-spacing remainder. The matter and light speeds agree
+at $\sqrt{12}$ in the declared lattice units. A positive-frequency uniform
+rest example has phase-space density $4$ and zero current in that
+normalization, matching a free Dirac rest mode~\cite{Dirac1928}. It is not a
+localized electron, a charge derivation, transport, or interacting QED.
+
+\section{Machine-checked statement and reproducibility}
+\label{sec:repro}
+
+The original Version 1.0 Stage-2 source is pinned to LeanEinsteinDerivation commit
+\href{https://github.com/gpartin/LeanEinsteinDerivation/tree/e30a7ca6ec72e5f1f3bb55879993af4def112fe8}{\code{e30a7ca}}~\cite{LeanEinsteinRepo}.
+The build uses Lean \code{v4.35.0-rc2}, Mathlib revision
+\code{06535612}, and LeanDiracDerivation revision
+\code{b9a928a}. The accompanying reproducibility manifest records every full
+revision. The commands are
+\begin{verbatim}
+lake build
+lake env lean tools/Stage1Audit.lean
+lake env lean tools/Stage2Audit.lean
+\end{verbatim}
+The audit scripts collect axioms for the release theorems and reject anything
+outside Lean's standard allowlist \code{propext},
+\code{Classical.choice}, and \code{Quot.sound}. The source contains no
+\code{sorry} or \code{admit}. LeanPool merged the Stage-2 joint theorem into
+its main branch in pull request 1194~\cite{LeanPool1194}. That merge is
+evidence of independent proof integration and build compatibility; it is not
+physics peer review. These are the historical commands and pins, not the
+current owner package's toolchain.
+
+The clock and Green results were subsequently relocated under
+LeanGravityDerivation in LeanPool PR 1396~\cite{LeanPool1396}.
+The new Version 1.1 shell extension is accepted in LeanPool PR
+1674 (merge \code{64bba6d})~\cite{LeanPool1674}. The owner source pin for
+this manuscript is
+\href{https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308}{\code{74b4365}}~\cite{GravityOwner}.
+That revision reproduces all nine accepted NewtonShell implementation
+modules, translating the package import names and five downstream
+module-visibility headers to match the existing legacy owner package.
+No theorem statement or proof body is altered. The earlier proofs
+remain in the owner package. For the current owner snapshot use Git, elan
+and Python 3.10+:
+\begin{verbatim}
+git clone https://github.com/gpartin/LeanGravityDerivation.git
+cd LeanGravityDerivation
+git checkout --detach 74b436532a45665b8e94b6b01970c58dbea0e308
+lake exe cache get
+python verify.py
+\end{verbatim}
+Lean 4.36.0 is pinned, with dependency C19Core
+\href{https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae}{\code{08d4e14}}
+and Mathlib
+\href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\code{fc4f59e}}.
+The exact full dependency revisions are in the owner lockfile. The
+compiled-declaration verifier builds every owner module and checks coverage
+and axiom dependencies; its allowed axioms remain \code{propext},
+\code{Classical.choice}, and \code{Quot.sound}. The original joint
+theorem still belongs to its historical project; importing the owner
+gravity package does not silently import the separate historical
+Maxwell and Dirac sectors.
+
+\subsection*{Principal release witnesses}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelindent=0pt,labelsep=0pt,labelwidth=0pt,font=\normalfont\ttfamily]
+  \item[Stage1.equations\_of\_motion]
+  Finite action stationarity is equivalent to both centered field equations.
+  \item[Stage1.matched\_free\_histories]
+  The Stage-1 prepared reference/body histories satisfy the native recurrence.
+  \item[Stage2.free\_family]
+  The rotating populated family in Eq.~\eqref{eq:prepared-family} freely evolves
+  for admissible data.
+  \item[Stage2.full\_first\_variation]
+  Native first-order energy equals the C19 clock-curvature source.
+  \item[Stage2.clock\_from\_measured\_energy]
+  Compactly supported measured energy uniquely determines a bounded decaying
+  clock tangent within the family.
+  \item[Stage2.weak\_clock\_equation]
+  Fixed-scale mesh refinement gives the weak continuum source law.
+  \item[Stage2.solid\_ball]
+  The continuum Green result holds at every point of a uniform solid ball.
+  \item[Stage2.three\_sectors]
+  Historical joint package of the ball clock, selected vacuum Maxwell wave,
+  and free Dirac bridge.
+  \item[NewtonShell.matched\_measured\_mass]
+  Every mesh and readout epoch gives the same positive total measured
+  first-order energy for the prepared shell and point comparator.
+  \item[NewtonShell.shell\_and\_point\_free]
+  Both preparations have admissible freely evolving native histories at each
+  fixed mesh on an open neighborhood of source strength zero.
+  \item[NewtonShell.shell\_integral]
+  Rotation-invariant cone-volume weights give the classical reciprocal-distance
+  shell integral away from its surface.
+  \item[NewtonShell.newton\_shell]
+  All interior differential clock readings tend to zero and exterior shell
+  readings match the equal-energy point preparation in the limit.
+  \item[NewtonShell.uniform\_shell\_clock]
+  Uniform finite-spacing clock error on the full region separated from the
+  shell surface by a fixed positive margin.
+  \item[NewtonShell.radial\_field]
+  The limiting potential's radial field is zero inside and inverse-square
+  outside, without asserting material acceleration.
+\end{description}
+
+Lean 4 provides the proof kernel and elaboration environment~\cite{Lean4};
+Mathlib supplies the analysis, topology, measure theory, and algebra used by
+the development~\cite{Mathlib2020}. Standard lattice Green-function ideas
+provide mathematical context~\cite{LawlerLimic2010}, but the released theorem
+statements and their dependencies are checked in Lean.
+
+\section{Red-team assessment}
+\label{sec:redteam}
+
+\begin{longtable}{@{}p{0.30\linewidth}p{0.64\linewidth}@{}}
+\caption{What the release establishes and what remains open.}\label{tab:claims}\\
+\toprule
+Category & Assessment \\
+\midrule
+\endfirsthead
+\toprule
+Category & Assessment \\
+\midrule
+\endhead
+Action and variation & \textbf{Established.} The complete directed C19 action and both centered Euler rows are machine checked. \\
+Prepared weak family & \textbf{Established as existence.} For bounded data and sufficiently small strength, the constructed populations and radii are positive and the histories solve the native equations. \\
+Energy source law & \textbf{Established on the family.} The derivative of native two-layer energy sources the C19 fractional clock dent with coefficient $12D$. \\
+Continuum limit & \textbf{Established in the stated weak-source order.} Differentiate at zero strength on each mesh, then refine at fixed physical geometry. \\
+Uniform spherical shell & \textbf{Established for the prepared weak-source family.} The matched-energy shell and point histories give a nonzero constant cavity deficit and agree outside; uniform error holds away from the surface. The limiting radial derivative is not a force law for material motion. \\
+Hard-coded gravity & \textbf{Not inserted as an update.} No Poisson solver or Einstein equation appears in the dynamics. However, the background $A$ is chosen state data and the population is prepared to satisfy the Euler row; generic formation is not proved. \\
+Physical clock & \textbf{Open.} $\lVert\chi\rVert/19$ is a declared readout. Its identification with an inhabitant clock requires a same-substrate clock construction. \\
+Metric and Einstein equation & \textbf{Open.} Spatial geometry, shift/shear, stress, Einstein tensor, common coupling, and full field-equation closure are absent from Stages 1--2. \\
+Newtonian/observational calibration & \textbf{Open.} No SI scale, measured $G$, orbital test, post-Newtonian parameter, lensing, or Shapiro-delay comparison is claimed. \\
+Maxwell sector & \textbf{Scoped pass only.} One source-free circular family on a selected axis/frame reaches vacuum Maxwell equations. Sourced and frame-general closure are open. \\
+Dirac/electron sector & \textbf{Free-sector bridge only.} The quadratic free Dirac result transfers after full-action equality. A localized physical electron and interactions are open. \\
+LeanPool merge & \textbf{Formal integration evidence.} It confirms a checkable Lean contribution, not independent validation of the physical interpretation. \\
+\bottomrule
+\end{longtable}
+
+The most important possible overstatement would be to call
+Eq.~\eqref{eq:continuum-poisson} ``Einstein's equation.'' It is one scalar static
+source law. Full weak-field general relativity also requires spatial and
+mixed metric information, conservation-compatible stress and momentum, and
+agreement among the resulting components. The current result should instead
+be read as a necessary intermediate gate whose assumptions are explicit and
+machine checkable.
+
+\section{Discussion and next tests}
+
+The formal chain answers a concrete question: can the area-plus-spring action
+support an exact weak family whose internally declared clock magnitude has a
+native energy source, an inverse-distance tail, and a controlled continuum
+limit? Within the stated family, the answer is yes. The proof also shows why
+the conclusion is not a numerical artifact: source accounting, uniqueness,
+and refinement are theorems rather than regression fits.
+
+The next decisive work is operational rather than cosmetic:
+\begin{enumerate}
+  \item construct clocks and rulers as freely propagating or bound wave
+  configurations and compare their dimensionless readings with
+  $\lVert\chi\rVert/19$;
+  \item derive spatial response on the same populated family without imposing
+  a continuum metric ansatz;
+  \item identify momentum and stress from the same native action and energy
+  ledger;
+  \item test whether the resulting coarse-grained components share one
+  coupling and satisfy the static weak-field Einstein equations;
+  \item separately test source formation, boundary independence, moving
+  probes, radiative modes, and observational calibration.
+\end{enumerate}
+Failure at any one gate should be reported at that layer, not generalized to
+all gravitational behavior. Conversely, the scalar clock result should not
+be promoted to later gates before their theorems exist.
+
+\section{Conclusion}
+
+LeanEinsteinDerivation Stage 2 supplies a machine-checked weak-field result
+from a specified two-field C19 action. On an explicitly prepared rotating
+population, the action's native first-order excess energy uniquely sources a
+fractional $\chi$-magnitude clock dent. The discrete C19 Green function and a
+fixed-physical-scale refinement yield a continuum Poisson law, a solid-body
+solution at all observation points, and an inverse-distance far field.
+Version 1.1 adds the uniform shell comparison: independently prepared
+positive measured-energy-matched shell and point histories have an equal
+limiting exterior clock deficit, while all interior clock-deficit tangents
+converge to one nonzero constant. The limiting radial derivative has the
+classical shell form with uniformly controlled clock error away from the
+surface; material acceleration and calibration remain open.
+The original action also admits scoped vacuum Maxwell and free Dirac
+sectors with a common native continuum speed, under their own preparations.
+
+This is meaningful progress toward an Einstein derivation, but it is not the
+Einstein field equation. The honest endpoint is a formally verified static
+clock-source and continuum theorem with explicit preparation assumptions.
+The unreleased stages must still convert that readout into operational spatial
+geometry and stress-energy closure before an Einstein claim is warranted.
+
+\section*{Data, code, and reproducibility}
+
+The original paper edition remains available at
+\href{https://doi.org/10.5281/zenodo.24899715}{doi:10.5281/zenodo.24899715};
+the concept DOI is \href{https://doi.org/10.5281/zenodo.24899714}{10.5281/zenodo.24899714}.
+The historical source and original LeanPool record are retained in
+Section~\ref{sec:repro}. The Version 1.1 shell source is pinned to the owner
+\href{https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308}{LeanGravityDerivation commit \code{74b4365}}
+and the accepted
+\href{https://github.com/LeanPool/lean-pool/tree/64bba6db5b5be88c4f89539444186f89f236a95a/LeanPool/C19FieldSectors/NewtonShell}{LeanPool shell tree at \code{64bba6d}}.
+The owner code retains its MIT license; the nine reviewed shell modules
+retain Apache-2.0 notices and full license. This manuscript is licensed
+CC BY-NC-ND 4.0, unchanged from Version 1.0. Exact source digests
+and dependency revisions are recorded in the owner repository.
+
+\section*{Author and AI-assistance statement}
+
+This is a human-directed research project. AI agents assisted with Lean
+coding, testing, source review, and editorial preparation. The author set the
+research direction, selected the framework and claims, and personally
+inspected and accepted the released source. Machine checking establishes the
+formal statements under their hypotheses; it does not replace independent
+physical review.
+
+\section*{Acknowledgments}
+
+The author thanks the Lean and Mathlib communities for the theorem-proving
+infrastructure, and the LeanPool maintainers for integrating the scoped
+Stage-2 theorem.
+
+\begin{thebibliography}{99}
+
+\bibitem{Einstein1916}
+A. Einstein,
+``Die Grundlage der allgemeinen Relativit\"atstheorie,''
+\emph{Annalen der Physik}, vol. 354, no. 7, pp. 769--822, 1916.
+\href{https://doi.org/10.1002/andp.19163540702}{doi:10.1002/andp.19163540702}.
+English translation: ``The foundation of the general theory of relativity,''
+in \emph{The Principle of Relativity}, Dover, 1952, pp. 109--164.
+
+\bibitem{Maxwell1865}
+J. C. Maxwell,
+``A dynamical theory of the electromagnetic field,''
+\emph{Philosophical Transactions of the Royal Society of London},
+vol. 155, pp. 459--512, 1865.
+\href{https://doi.org/10.1098/rstl.1865.0008}{doi:10.1098/rstl.1865.0008}.
+
+\bibitem{Dirac1928}
+P. A. M. Dirac,
+``The quantum theory of the electron,''
+\emph{Proceedings of the Royal Society A}, vol. 117, pp. 610--624, 1928.
+\href{https://doi.org/10.1098/rspa.1928.0023}{doi:10.1098/rspa.1928.0023}.
+
+\bibitem{Lean4}
+L. de Moura and S. Ullrich,
+``The Lean 4 theorem prover and programming language,''
+in \emph{Automated Deduction -- CADE 28}, LNCS 12699, pp. 625--635, 2021.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Mathlib2020}
+The Mathlib Community,
+``The Lean mathematical library,''
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs}, pp. 367--381, 2020.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{LawlerLimic2010}
+G. F. Lawler and V. Limic,
+\emph{Random Walk: A Modern Introduction}.
+Cambridge University Press, 2010.
+\href{https://doi.org/10.1017/CBO9780511750854}{doi:10.1017/CBO9780511750854}.
+
+\bibitem{PartinPaper45}
+G. D. Partin,
+``The Lattice Field Medium: a computational substrate for emergent physics,''
+Paper 45, v40.5 documentation edition, 2026.
+\href{https://doi.org/10.5281/zenodo.18338716}{doi:10.5281/zenodo.18338716}.
+
+\bibitem{LeanEinsteinRepo}
+G. D. Partin,
+\emph{LeanEinsteinDerivation}, Stage-2 release, 2026.
+\href{https://github.com/gpartin/LeanEinsteinDerivation/tree/e30a7ca6ec72e5f1f3bb55879993af4def112fe8}{Repository commit e30a7ca}.
+
+\bibitem{LeanDiracRepo}
+G. D. Partin,
+\emph{LeanDiracDerivation}, pinned dependency, 2026.
+\href{https://github.com/gpartin/LeanDiracDerivation/tree/b9a928a71746a23a154c91f3211110e12fe18a22}{Repository commit b9a928a}.
+
+\bibitem{LeanPool1194}
+LeanPool contributors,
+``C19 field sectors, Stage 2,'' pull request 1194, merged 2026.
+\url{https://github.com/LeanPool/lean-pool/pull/1194}.
+
+\bibitem{Paper121v1}
+G. D. Partin,
+\emph{Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice
+Action}, Version 1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.24899715}{doi:10.5281/zenodo.24899715}.
+
+\bibitem{TatumShell}
+J. B. Tatum, \emph{Celestial Mechanics}, section 5.8.08,
+Hollow Spherical Shell, Physics LibreTexts.
+\href{https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_%28Tatum%29/05%3A_Gravitational_Field_and_Potential/5.08%3A_The_Gravitational_Potentials_Near_Various_Bodies/5.8.08%3A_Hollow_Spherical_Shell}{Classical continuum potential derivation}.
+
+\bibitem{LeanPool1396}
+LeanPool contributors, clock-sector reorganization, pull request 1396,
+merged 2026. \url{https://github.com/LeanPool/lean-pool/pull/1396}.
+
+\bibitem{LeanPool1674}
+G. D. Partin and LeanPool contributors, \emph{Newton's shell theorem for the
+C19 weak-source clock}, pull request 1674, merged 2026.
+\url{https://github.com/LeanPool/lean-pool/pull/1674}.
+
+\bibitem{GravityOwner}
+G. D. Partin, \emph{LeanGravityDerivation}, owner shell extension,
+2026. \href{https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308}{Pinned source commit \code{74b4365}}.
+
+\end{thebibliography}
+
+\end{document}

@@ -2,6 +2,12 @@
 
 ## Research paper
 
+Greg D. Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.1. Zenodo. [DOI 10.5281/zenodo.25694183](https://doi.org/10.5281/zenodo.25694183). [Download paper (PDF)](paper/LFM_PAPER_121_LeanGravity_Shell_v1.1.0.pdf) · [LaTeX source](paper/LFM_PAPER_121_LeanGravity_Shell_v1.1.0.tex) · [Reproducibility receipt](paper/REPRODUCIBILITY-v1.1.0.json).
+
+This edition retains the historical Stage 2 derivation and adds the prepared uniform weak-source shell clock result accepted in [LeanPool PR #1674](https://github.com/LeanPool/lean-pool/pull/1674). The shell and separately evolved equal-measured-energy point comparison are pinned to [owner source `74b4365`](https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308); see [owner PR #6](https://github.com/gpartin/LeanGravityDerivation/pull/6). The result concerns a specified V3.7 weak-source clock tangent and mesh limit, not general material acceleration, calibrated clocks, or empirical gravity. Both editions share [concept DOI 10.5281/zenodo.24899714](https://doi.org/10.5281/zenodo.24899714).
+
+### Historical version V1.0
+
 Greg D. Partin (2026). *Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action*, version V1.0. Zenodo. [DOI 10.5281/zenodo.24899715](https://doi.org/10.5281/zenodo.24899715). [Download paper (PDF)](paper/LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf).
 
 This is the original Stage 2 manuscript for the same weak-source clock proof, first archived at C19FieldSectors commit e30a7ca6ec72e5f1f3bb55879993af4def112fe8 and integrated in [LeanPool PR #1194](https://github.com/LeanPool/lean-pool/pull/1194). [PR #1396](https://github.com/LeanPool/lean-pool/pull/1396) relocated the clock/Green-function results to LeanGravityDerivation, upstream commit dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d. The paper's independent Maxwell and Dirac preparations remain historical context; the DOI identifies the original paper, not a new archive of this checkout.
