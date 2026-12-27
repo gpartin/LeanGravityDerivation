@@ -1,0 +1,69 @@
+{
+  "accepted_merge": "64bba6db5b5be88c4f89539444186f89f236a95a",
+  "port_rule": "Translate only import prefix LeanPool.C19FieldSectors to LeanGravityDerivation. Five shell modules (Native, Error, Theorem, Consequences, Observers) use the existing owner package legacy module syntax: remove module header, change public import to import, and remove @[expose] public section, because Stage2.BodyContinuum is not a module. Mathematical declarations, proof terms, comments, and license headers are unchanged.",
+  "files": [
+    {
+      "module": "Angular",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Angular.lean",
+      "accepted_sha256": "e29b99b797b9857c81d9954e17bcdf991a68289a00e5106c3d301fc0e05fa879",
+      "owner_sha256": "e29b99b797b9857c81d9954e17bcdf991a68289a00e5106c3d301fc0e05fa879",
+      "legacy_module_bridge": false
+    },
+    {
+      "module": "Cone",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Cone.lean",
+      "accepted_sha256": "c8b08dd2497cef499390647beefa647c4921549bb9f8f5c961ff141cf45125de",
+      "owner_sha256": "c8b08dd2497cef499390647beefa647c4921549bb9f8f5c961ff141cf45125de",
+      "legacy_module_bridge": false
+    },
+    {
+      "module": "Consequences",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Consequences.lean",
+      "accepted_sha256": "7bd76ab55a163dda44a00400a231ba862cc8484394a1e9b84d22a4592b7d3ff0",
+      "owner_sha256": "6403bbddf071be0ef5a48a394277cc36e9b1cb5e9bb2cdb71a9cd188d04e3d3c",
+      "legacy_module_bridge": true
+    },
+    {
+      "module": "Error",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Error.lean",
+      "accepted_sha256": "b901fe131464e99f2598a913295dc087e7b26f1f1ea53943d579172d622c09c2",
+      "owner_sha256": "fdf9da9e58cd3b89f38e3ddfbf48addba21bda82620967d0de2462b7fd46d969",
+      "legacy_module_bridge": true
+    },
+    {
+      "module": "Native",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Native.lean",
+      "accepted_sha256": "24f88a1975fdcdfc3117f650116c3f5b23f5ae787f6a3acdce25564840217fc5",
+      "owner_sha256": "5a2a0f905447da30372068d587a5738409b1ae4e82b4c0cd7f10f4b78c7b71b6",
+      "legacy_module_bridge": true
+    },
+    {
+      "module": "Observers",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Observers.lean",
+      "accepted_sha256": "f97a4342fde76df9abfb39eaaed9c467f1ac74ad8ae5767bcb1a8b671db33dbe",
+      "owner_sha256": "b908925909352222ea517b6395a3338c5ab73083a9c8bae1f94614a1135c5c69",
+      "legacy_module_bridge": true
+    },
+    {
+      "module": "Potential",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Potential.lean",
+      "accepted_sha256": "0b011deb7e15fb28ecda7f026e778aa4ea590e9bfe582a4ef5b5fbbe15cc04e0",
+      "owner_sha256": "1330506f2fb1deb28aa471566d7017ea6bec5d08d37dd11cbe9b9ee003c30a08",
+      "legacy_module_bridge": false
+    },
+    {
+      "module": "Surface",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Surface.lean",
+      "accepted_sha256": "c713f47ab26193ca17080d55f3a288aabdcf982c55b675a45250bca90e281e95",
+      "owner_sha256": "0dd0dd366ba69b53fd9c08dcf836e9eb96d3bced27371d7694a103bcb3a86d57",
+      "legacy_module_bridge": false
+    },
+    {
+      "module": "Theorem",
+      "accepted_source_path": "LeanPool/C19FieldSectors/NewtonShell/Theorem.lean",
+      "accepted_sha256": "73402ddd4f35afb01348437f82e1865e4a3bd67f47fba7a724863649be765d78",
+      "owner_sha256": "c2d1596557f3677c31600dded65de499d8d6f72539c7f493d96f876990cc6473",
+      "legacy_module_bridge": true
+    }
+  ]
+}

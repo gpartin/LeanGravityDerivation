@@ -28,6 +28,34 @@ single `MeasuredWeakSourceResponse` record. It is an action-derived readout
 interface for metric and motion consumers, not a new force law or an SI mass
 calibration.
 
+## Newton shell clock extension (LeanPool #1674)
+
+For a prepared uniform shell of radius (R>0) and an independently
+evolved point preparation of the same positive measured first-order
+excess energy, the V3.7 source family gives a constant nonzero limiting
+fractional clock deficit throughout the cavity and the equal-energy point
+response at every detector exterior to the shell. The difference between
+any two cavity readouts tends to zero under positive mesh refinement.
+The comparison is in the weak-source tangent on each mesh, then its
+continuum limit. The paper's clock readout is not calibrated proper time.
+The theorem does not derive finite-strength material acceleration,
+general shells, gravity in SI units, or empirical validity.
+
+Import `LeanGravityDerivation`. The new theorem
+`LeanEinstein.Stage2.NewtonShell.newton_shell` is in
+[Theorem.lean](LeanGravityDerivation/NewtonShell/Theorem.lean).
+[Consequences.lean](LeanGravityDerivation/NewtonShell/Consequences.lean)
+gives the uniform error for all separated detector positions and the
+radial derivative of the limiting potential; the latter is not a dynamical
+force-law proof.
+[Observers.lean](LeanGravityDerivation/NewtonShell/Observers.lean)
+checks two explicit off-center cavity positions against the center and
+two separated exterior positions with the fixed measured-energy comparator.
+The nine modules reproduce the exact reviewed
+[LeanPool PR #1674](https://github.com/LeanPool/lean-pool/pull/1674) merge,
+with owner import paths and license notices retained. The existing
+Stage 1 and Stage 2 proofs remain available.
+
 ## Reproduce
 
 Install elan and Python 3.10 or later. From the repository root run
