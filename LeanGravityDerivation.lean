@@ -2,3 +2,5 @@ import LeanGravityDerivation.Stage2.SolidBallClock
 import LeanGravityDerivation.Stage2.SourceAudit
 import LeanGravityDerivation.Stage2.Stencil
 import LeanGravityDerivation.Stage2.MeasuredBalance
+import LeanGravityDerivation.NewtonShell.Consequences
+import LeanGravityDerivation.NewtonShell.Observers

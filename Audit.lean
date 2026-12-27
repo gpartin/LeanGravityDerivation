@@ -25,6 +25,15 @@ import LeanGravityDerivation.Stage2.SolidBallClock
 import LeanGravityDerivation.Stage2.SolidBody
 import LeanGravityDerivation.Stage2.SourceAudit
 import LeanGravityDerivation.Stage2.Stencil
+import LeanGravityDerivation.NewtonShell.Angular
+import LeanGravityDerivation.NewtonShell.Cone
+import LeanGravityDerivation.NewtonShell.Consequences
+import LeanGravityDerivation.NewtonShell.Error
+import LeanGravityDerivation.NewtonShell.Native
+import LeanGravityDerivation.NewtonShell.Observers
+import LeanGravityDerivation.NewtonShell.Potential
+import LeanGravityDerivation.NewtonShell.Surface
+import LeanGravityDerivation.NewtonShell.Theorem
 
 open Lean Meta Elab Command
 
@@ -51,7 +60,16 @@ run_cmd do
     "LeanGravityDerivation.Stage2.SolidBallClock",
     "LeanGravityDerivation.Stage2.SolidBody",
     "LeanGravityDerivation.Stage2.SourceAudit",
-    "LeanGravityDerivation.Stage2.Stencil"]
+    "LeanGravityDerivation.Stage2.Stencil",
+    "LeanGravityDerivation.NewtonShell.Angular",
+    "LeanGravityDerivation.NewtonShell.Cone",
+    "LeanGravityDerivation.NewtonShell.Consequences",
+    "LeanGravityDerivation.NewtonShell.Error",
+    "LeanGravityDerivation.NewtonShell.Native",
+    "LeanGravityDerivation.NewtonShell.Observers",
+    "LeanGravityDerivation.NewtonShell.Potential",
+    "LeanGravityDerivation.NewtonShell.Surface",
+    "LeanGravityDerivation.NewtonShell.Theorem"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -77,3 +95,6 @@ run_cmd do
   logInfo "LeanGravityDerivation_ENVIRONMENT_AUDIT_PASS"
 
 #print axioms LeanEinstein.Stage2.massive_ball_clock
+#print axioms LeanEinstein.Stage2.NewtonShell.newton_shell
+#print axioms LeanEinstein.Stage2.NewtonShell.uniform_shell_clock
+#print axioms LeanEinstein.Stage2.NewtonShell.radial_field
