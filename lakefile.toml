@@ -3,6 +3,7 @@ defaultTargets = ["LeanGravityDerivation"]
 
 [[lean_lib]]
 name = "LeanGravityDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"
