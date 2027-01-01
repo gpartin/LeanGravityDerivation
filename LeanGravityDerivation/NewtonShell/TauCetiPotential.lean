@@ -113,7 +113,8 @@ theorem native_ball_to_tau_integral {R : ℝ} (hR : 0 < R) (a : ℕ → ℝ)
         unfold clockCoefficient
         ring
       _ = _ := by
-        simp_rw [← tau_kernel_three, ← mul_assoc]
+        simp_rw [← tau_kernel_three,
+          ← mul_assoc (clockCoefficient (12 * D / χref)) (4 * Real.pi)]
         have hn := tau_measured_normalization 1
         simp only [measuredMass, mul_one] at hn
         rw [hn, integral_const_mul, native_ball_source_eq_tau hR]
@@ -162,7 +163,7 @@ theorem native_tau_ball_exterior {R : ℝ} (hR : 0 < R) (a : ℕ → ℝ)
   have h := (native_ball_to_tau_integral hR a ha mesh t).2.2 y
   rw [e, ← hm] at h
   rw [← tau_kernel_three, ← mul_assoc, tau_measured_normalization]
-  exact h
+  simpa only [mul_assoc] using h
 
 end
 end LeanEinstein.Stage2.NewtonShell
