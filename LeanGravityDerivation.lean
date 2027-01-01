@@ -4,3 +4,4 @@ import LeanGravityDerivation.Stage2.Stencil
 import LeanGravityDerivation.Stage2.MeasuredBalance
 import LeanGravityDerivation.NewtonShell.Consequences
 import LeanGravityDerivation.NewtonShell.Observers
+import LeanGravityDerivation.NewtonShell.TauCetiPotential

@@ -69,7 +69,8 @@ run_cmd do
     "LeanGravityDerivation.NewtonShell.Observers",
     "LeanGravityDerivation.NewtonShell.Potential",
     "LeanGravityDerivation.NewtonShell.Surface",
-    "LeanGravityDerivation.NewtonShell.Theorem"]
+    "LeanGravityDerivation.NewtonShell.Theorem",
+    "LeanGravityDerivation.NewtonShell.TauCetiPotential"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
